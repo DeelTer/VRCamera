@@ -184,3 +184,7 @@ The default Minecraft version is set in [`gradle.properties`](gradle.properties)
 ## Special thanks
 
 Special thanks to YouTuber [Noiraka](https://www.youtube.com/@noiraka) for extensive testing and for contributing more ideas for improving the mod than anyone else.
+
+## Publishing
+
+See [CurseForge release setup](docs/RELEASING.md) for dry-run checks, secrets and release tags.

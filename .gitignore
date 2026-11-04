@@ -23,3 +23,7 @@ run-*
 
 # Local architecture notes
 /ARCHITECTURE.[mM][dD]
+
+# Release tooling
+__pycache__/
+*.py[cod]
