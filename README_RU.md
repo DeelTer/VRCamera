@@ -130,3 +130,7 @@ VRCamera. В OBS добавьте «Захват окна». `/vrcam screen here
 `vrcamera-paper-plugin-<версия>.jar` появляются в `build/libs/`.
 Версия Minecraft по умолчанию задаётся в [`gradle.properties`](gradle.properties), зависимости — в [
 `versions/`](versions/).
+
+## Публикация
+
+Настройка CurseForge, проверки без загрузки и формат тегов описаны в [руководстве по релизам](docs/RELEASING.md).

@@ -1,0 +1,83 @@
+// Ordinary builds and publishMods are safe by default: upload requires an explicit opt-in.
+def upload = providers.gradleProperty('curseforgePublish').orElse('false').map {
+    if (!(it in ['true', 'false'])) {
+        throw new GradleException('curseforgePublish must be true or false')
+    }
+    it == 'true'
+}
+def cfProjectId = providers.environmentVariable('CURSEFORGE_PROJECT_ID').orElse('1784141')
+def notes = providers.gradleProperty('releaseChangelog').orElse("changelogs/${project.mod_version}.md")
+def artifact = providers.gradleProperty('releaseArtifact').map { layout.projectDirectory.file(it) }
+        .orElse(tasks.named('remapJar').flatMap { it.archiveFile })
+
+def validateRelease = tasks.register('validateCurseForgeRelease') {
+    group = 'publishing'
+    description = 'Checks release metadata and the exact client mod jar before publication'
+    if (!providers.gradleProperty('releaseArtifact').isPresent()) {
+        dependsOn tasks.named('remapJar')
+    }
+    inputs.file(artifact)
+    inputs.file(notes.map { file(it) })
+    doLast {
+        def expected = "${project.mod_version}+${project.minecraft_version}"
+        if (!(project.mod_version ==~ /\d+\.\d+\.\d+/)) {
+            throw new GradleException('Only stable x.y.z mod versions can be published')
+        }
+        if (!file(notes.get()).getText('UTF-8').trim()) {
+            throw new GradleException('A non-empty release changelog is required')
+        }
+        def jarFile = artifact.get().asFile
+        if (jarFile.name != "${project.archives_base_name}-${expected}.jar") {
+            throw new GradleException('Unexpected release jar filename')
+        }
+        new java.util.zip.ZipFile(jarFile).withCloseable { zip ->
+            def entry = zip.getEntry('fabric.mod.json')
+            if (entry == null) throw new GradleException('Release jar is not a Fabric mod')
+            def metadata = new groovy.json.JsonSlurper().parse(zip.getInputStream(entry), 'UTF-8')
+            if (metadata.id != 'vrcamera' || metadata.version != expected ||
+                    metadata.environment != 'client' || metadata.depends.minecraft != project.minecraft_version) {
+                throw new GradleException('Release jar metadata does not match this Minecraft version')
+            }
+        }
+        if (upload.get()) {
+            if (System.getenv('GITHUB_ACTIONS') != 'true' || System.getenv('GITHUB_EVENT_NAME') != 'release' ||
+                    System.getenv('GITHUB_REF') != "refs/tags/v${expected}") {
+                throw new GradleException('Uploads are only allowed from the matching GitHub Release workflow')
+            }
+            if (!(cfProjectId.get() ==~ /[1-9]\d*/)) {
+                throw new GradleException('Set the numeric CURSEFORGE_PROJECT_ID repository variable')
+            }
+            if (!System.getenv('CURSEFORGE_TOKEN')?.trim()) {
+                throw new GradleException('Set the CURSEFORGE_TOKEN environment secret')
+            }
+        }
+    }
+}
+
+publishMods {
+    file = artifact
+    version = project.version.toString()
+    displayName = "VRCamera ${project.mod_version} — Fabric ${project.minecraft_version}"
+    changelog = notes.map { file(it).getText('UTF-8') }
+    type = STABLE
+    modLoaders.add('fabric')
+    dryRun = upload.map { !it }
+    // An uncertain upload response must be checked by a person before retrying.
+    maxRetries = 0
+    curseforge {
+        accessToken = providers.environmentVariable('CURSEFORGE_TOKEN').orElse('')
+        projectId = cfProjectId
+        projectSlug = 'vrcamera'
+        minecraftVersions.add(project.minecraft_version.toString())
+        javaVersions.add(JavaVersion.toVersion(21))
+        client = true
+        server = false
+        requires('fabric-api')
+        optional('vivecraft', 'cloth-config', 'modmenu', 'figura', 'simple-voice-chat')
+    }
+}
+
+// Guard the destination task too, so calling it directly cannot skip validation.
+tasks.matching { it.name in ['publishMods', 'publishCurseforge'] }.configureEach {
+    dependsOn validateRelease
+}

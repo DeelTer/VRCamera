@@ -1,6 +1,7 @@
 plugins {
     id 'net.fabricmc.fabric-loom-remap' version '1.18.2'
     id 'maven-publish'
+    id 'me.modmuss50.mod-publish-plugin' version '2.2.1'
 }
 
 // the versions of Minecraft and of the mods built against depend on the Minecraft version that is built for
@@ -195,3 +196,5 @@ publishing {
     repositories {
     }
 }
+
+apply from: 'gradle/curseforge.gradle'

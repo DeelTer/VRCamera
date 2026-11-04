@@ -180,3 +180,7 @@ Builds the default version, 1.21.11, or all supported versions. Mod and optional
 files go to `build/libs/`.
 The default Minecraft version is set in [`gradle.properties`](gradle.properties); dependencies are in [
 `versions/`](versions/).
+
+## Publishing
+
+See [CurseForge release setup](docs/RELEASING.md) for dry-run checks, secrets and release tags.

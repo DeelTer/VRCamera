@@ -1,0 +1,87 @@
+name: CurseForge release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      minecraft:
+        description: 'Minecraft version to preview (never uploads)'
+        required: true
+        default: '1.21.4'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: curseforge-${{ github.event.release.tag_name || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.repository == 'DeelTer/VRCamera' && (github.event_name == 'workflow_dispatch' || (!github.event.release.draft && !github.event.release.prerelease))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      mc: ${{ steps.plan.outputs.mc }}
+      artifact: ${{ steps.plan.outputs.artifact }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@0b6dd653ba04f4f93bf581ec31e66cbd7dcb644d # v4
+      - name: Test release input validation
+        run: python3 -m unittest discover -s .github/scripts -p 'test_*.py'
+      - name: Validate tag, branch, version and changelog
+        id: plan
+        run: python3 .github/scripts/release_plan.py
+      - name: Build and preview CurseForge upload without credentials
+        env:
+          MC: ${{ steps.plan.outputs.mc }}
+        run: bash ./gradlew --no-daemon build publishMods "-Pmc=$MC" -PreleaseChangelog=build/release-changelog.md
+      - name: Save exact checked release jar and notes
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: curseforge-release
+          path: |
+            ${{ steps.plan.outputs.artifact }}
+            build/release-changelog.md
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    needs: prepare
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: curseforge
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@0b6dd653ba04f4f93bf581ec31e66cbd7dcb644d # v4
+        with:
+          cache-read-only: true
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: curseforge-release
+          path: build
+      - name: Upload the previously checked jar
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+          MC: ${{ needs.prepare.outputs.mc }}
+          RELEASE_ARTIFACT: ${{ needs.prepare.outputs.artifact }}
+        run: >-
+          bash ./gradlew --no-daemon publishMods "-Pmc=$MC"
+          -PcurseforgePublish=true "-PreleaseArtifact=$RELEASE_ARTIFACT"
+          -PreleaseChangelog=build/release-changelog.md

@@ -1,0 +1,26 @@
+name: Build and publication checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        minecraft: ['1.21.4', '1.21.8', '1.21.11']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@0b6dd653ba04f4f93bf581ec31e66cbd7dcb644d # v4
+      - run: python3 -m unittest discover -s .github/scripts -p 'test_*.py'
+      - name: Build and preview publication (no upload credentials)
+        env:
+          MC: ${{ matrix.minecraft }}
+        run: bash ./gradlew --no-daemon build publishMods "-Pmc=$MC"
