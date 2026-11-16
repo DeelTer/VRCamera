@@ -295,6 +295,16 @@ public class CameraConfig {
 	 */
 	public boolean debugOverlay = false;
 	/**
+	 * which buttons of the camera the pause menu has
+	 */
+	public boolean pauseMode = true;
+	public boolean pauseOutput = true;
+	public boolean pauseSettings = true;
+	public boolean pauseChroma = true;
+	public boolean pauseSets = true;
+	public boolean pausePalettes = true;
+	public boolean pauseMenu = true;
+	/**
 	 * where on the body the camera aims, 0 = feet, 1 = head
 	 */
 	public double aimHeight = 0.6;

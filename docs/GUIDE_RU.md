@@ -585,6 +585,7 @@ Mod Menu. Без Cloth Config кнопка настроек открывает �
 | `chromaColor`            | `"#00B140"`     | цвет фона за существами при включённом хромакее                                                                                                                           |
 | `chromaDistance`         | `32`            | в скольких блоках от вас существа попадают в кадр при включённом хромакее, 0 — все                                                                                        |
 | `debugOverlay`           | `false`         | отладочный оверлей на HUD                                                                                                                                                 |
+| `pauseMode`, `pauseOutput`, `pauseSettings`, `pauseChroma`, `pauseSets`, `pausePalettes`, `pauseMenu` | `true` | какие кнопки камеры есть в меню паузы, каждая отдельно |
 
 ### ПК
 

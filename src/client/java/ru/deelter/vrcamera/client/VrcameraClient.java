@@ -270,6 +270,12 @@ public class VrcameraClient implements ClientModInitializer {
 		}
 	}
 
+	private static void addIf(List<Button> buttons, boolean shown, Button button) {
+		if (shown) {
+			buttons.add(button);
+		}
+	}
+
 	/**
 	 * buttons in the pause menu, to be reachable from inside VR without a binding
 	 */
@@ -278,23 +284,24 @@ public class VrcameraClient implements ClientModInitializer {
 
 		if (onScreen()) {
 			final ModePicker modes = new ModePicker();
+			final CameraConfig shown = CameraConfig.current();
 			final List<Button> buttons = new ArrayList<>();
-			buttons.add(modes.opener());
-			buttons.add(Button.builder(screenOutputLabel(), button -> {
+			addIf(buttons, shown.pauseMode, modes.opener());
+			addIf(buttons, shown.pauseOutput, Button.builder(screenOutputLabel(), button -> {
 				final CameraConfig config = CameraConfig.current();
 				config.screenOutput = config.screenOutput == ScreenOutput.WINDOW ? ScreenOutput.SCREEN :
 						ScreenOutput.WINDOW;
 				config.save();
 				button.setMessage(screenOutputLabel());
 			}).tooltip(Tooltip.create(Component.translatable("vrcamera.option.screenOutput.tooltip"))).build());
-			buttons.add(Button.builder(Component.translatable("vrcamera.gui.settings"),
+			addIf(buttons, shown.pauseSettings, Button.builder(Component.translatable("vrcamera.gui.settings"),
 							button -> Minecraft.getInstance().gui.setScreen(ClothConfig.settings(pauseMenu)))
 					.tooltip(Tooltip.create(Component.translatable("vrcamera.gui.settings.tooltip"))).build());
-			buttons.add(chromaButton());
-			buttons.add(Button.builder(Component.translatable("vrcamera.gui.sets"),
+			addIf(buttons, shown.pauseChroma, chromaButton());
+			addIf(buttons, shown.pauseSets, Button.builder(Component.translatable("vrcamera.gui.sets"),
 							button -> Minecraft.getInstance().gui.setScreen(new CameraSetsScreen(pauseMenu)))
 					.tooltip(Tooltip.create(Component.translatable("vrcamera.gui.sets.tooltip"))).build());
-			buttons.add(Button.builder(Component.translatable("vrcamera.gui.palettes"),
+			addIf(buttons, shown.pausePalettes, Button.builder(Component.translatable("vrcamera.gui.palettes"),
 							button -> Minecraft.getInstance().gui.setScreen(new PalettesScreen(pauseMenu)))
 					.tooltip(Tooltip.create(Component.translatable("vrcamera.gui.palettes.tooltip"))).build());
 			for (int slot = 0; slot < buttons.size(); slot++) {
@@ -305,32 +312,41 @@ public class VrcameraClient implements ClientModInitializer {
 				DesktopGui.leaveOut(button);
 				widgets.add(button);
 			}
-			for (int choice = 0; choice < modes.choices().size(); choice++) {
-				final Button button = modes.choices().get(choice);
-				final int[] at = pauseSlot(pauseMenu, choice + 1);
-				button.setRectangle(at[2], BUTTON_HEIGHT, at[0], at[1]);
-				DesktopGui.leaveOut(button);
-				widgets.add(button);
+			if (shown.pauseMode) {
+				for (int choice = 0; choice < modes.choices().size(); choice++) {
+					final Button button = modes.choices().get(choice);
+					final int[] at = pauseSlot(pauseMenu, choice + 1);
+					button.setRectangle(at[2], BUTTON_HEIGHT, at[0], at[1]);
+					DesktopGui.leaveOut(button);
+					widgets.add(button);
+				}
+				buttons.subList(1, buttons.size()).forEach(modes::covers);
 			}
-			buttons.subList(1, buttons.size()).forEach(modes::covers);
 			return;
 		}
 		if (!Vr.isRunning() && CameraController.INSTANCE.mode() == CameraController.Mode.OFF) {
 			return;
 		}
-		widgets.add(Button.builder(modeLabel(), button -> {
-					CameraController.INSTANCE.cycleMode();
-					button.setMessage(modeLabel());
-				})
-				.bounds(EDGE_MARGIN, EDGE_MARGIN, VR_BUTTON_WIDTH, BUTTON_HEIGHT)
-				.build());
-		widgets.add(Button.builder(Component.translatable("vrcamera.gui.menu"),
-						button -> Minecraft.getInstance().gui.setScreen(new CameraMenuScreen(pauseMenu)))
-				.bounds(EDGE_MARGIN, 26, VR_BUTTON_WIDTH, BUTTON_HEIGHT)
-				.build());
-		final Button chroma = chromaButton();
-		chroma.setRectangle(VR_BUTTON_WIDTH, BUTTON_HEIGHT, EDGE_MARGIN, 48);
-		widgets.add(chroma);
+		final CameraConfig shown = CameraConfig.current();
+		if (shown.pauseMode) {
+			widgets.add(Button.builder(modeLabel(), button -> {
+						CameraController.INSTANCE.cycleMode();
+						button.setMessage(modeLabel());
+					})
+					.bounds(EDGE_MARGIN, EDGE_MARGIN, VR_BUTTON_WIDTH, BUTTON_HEIGHT)
+					.build());
+		}
+		if (shown.pauseMenu) {
+			widgets.add(Button.builder(Component.translatable("vrcamera.gui.menu"),
+							button -> Minecraft.getInstance().gui.setScreen(new CameraMenuScreen(pauseMenu)))
+					.bounds(EDGE_MARGIN, 26, VR_BUTTON_WIDTH, BUTTON_HEIGHT)
+					.build());
+		}
+		if (shown.pauseChroma) {
+			final Button chroma = chromaButton();
+			chroma.setRectangle(VR_BUTTON_WIDTH, BUTTON_HEIGHT, EDGE_MARGIN, 48);
+			widgets.add(chroma);
+		}
 	}
 
 	@Contract(" -> new")

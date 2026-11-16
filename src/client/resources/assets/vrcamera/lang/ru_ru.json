@@ -454,5 +454,19 @@
 	"vrcamera.option.seeThroughFullCircle.tooltip": "«Окно», через которое вас видно за блоками, — полный круг. Выкл: оно заканчивается на уровне ног, ниже может быть виден разрез земли перед вами.",
 	"vrcamera.option.menusFullScreen": "ПК: меню на весь кадр камеры",
 	"vrcamera.option.menusFullScreen.tooltip": "Пока открыт инвентарь, меню паузы или другое окно, камера показывает ваш экран на весь кадр. Выкл: камера снимает вас из-за плеча, а меню висит экраном перед вами. Чат не показывается.",
-	"key.vrcamera.shot.drone": "План: дрон"
+	"key.vrcamera.shot.drone": "План: дрон",
+	"vrcamera.option.pauseMode": "Меню ESC: кнопка «режим»",
+	"vrcamera.option.pauseMode.tooltip": "Показывает эту кнопку камеры в меню паузы.",
+	"vrcamera.option.pauseOutput": "Меню ESC: кнопка «картинка»",
+	"vrcamera.option.pauseOutput.tooltip": "Показывает эту кнопку камеры в меню паузы.",
+	"vrcamera.option.pauseSettings": "Меню ESC: кнопка «настройки»",
+	"vrcamera.option.pauseSettings.tooltip": "Показывает эту кнопку камеры в меню паузы.",
+	"vrcamera.option.pauseChroma": "Меню ESC: кнопка «хромакей»",
+	"vrcamera.option.pauseChroma.tooltip": "Показывает эту кнопку камеры в меню паузы.",
+	"vrcamera.option.pauseSets": "Меню ESC: кнопка «свободные камеры»",
+	"vrcamera.option.pauseSets.tooltip": "Показывает эту кнопку камеры в меню паузы.",
+	"vrcamera.option.pausePalettes": "Меню ESC: кнопка «палитра фото»",
+	"vrcamera.option.pausePalettes.tooltip": "Показывает эту кнопку камеры в меню паузы.",
+	"vrcamera.option.pauseMenu": "Меню ESC: кнопка «VR-камера (VR)»",
+	"vrcamera.option.pauseMenu.tooltip": "Показывает эту кнопку камеры в меню паузы."
 }

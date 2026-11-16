@@ -454,5 +454,19 @@
 	"vrcamera.option.seeThroughFullCircle.tooltip": "The hole you are seen through behind blocks is a whole circle. Off: it ends at your feet, below them the ground in front of you can show cut open.",
 	"vrcamera.option.menusFullScreen": "PC: menus fill the camera",
 	"vrcamera.option.menusFullScreen.tooltip": "While the inventory, the pause menu or another menu is open, the camera shows your screen over its whole picture. Off: it films you over the shoulder, with the menu as a screen in front of you. Not the chat.",
-	"key.vrcamera.shot.drone": "Shot: drone"
+	"key.vrcamera.shot.drone": "Shot: drone",
+	"vrcamera.option.pauseMode": "ESC menu: mode button",
+	"vrcamera.option.pauseMode.tooltip": "Shows this button of the camera in the pause menu.",
+	"vrcamera.option.pauseOutput": "ESC menu: picture output button",
+	"vrcamera.option.pauseOutput.tooltip": "Shows this button of the camera in the pause menu.",
+	"vrcamera.option.pauseSettings": "ESC menu: settings button",
+	"vrcamera.option.pauseSettings.tooltip": "Shows this button of the camera in the pause menu.",
+	"vrcamera.option.pauseChroma": "ESC menu: chroma key button",
+	"vrcamera.option.pauseChroma.tooltip": "Shows this button of the camera in the pause menu.",
+	"vrcamera.option.pauseSets": "ESC menu: free cameras button",
+	"vrcamera.option.pauseSets.tooltip": "Shows this button of the camera in the pause menu.",
+	"vrcamera.option.pausePalettes": "ESC menu: photo palette button",
+	"vrcamera.option.pausePalettes.tooltip": "Shows this button of the camera in the pause menu.",
+	"vrcamera.option.pauseMenu": "ESC menu: VR camera menu (VR) button",
+	"vrcamera.option.pauseMenu.tooltip": "Shows this button of the camera in the pause menu."
 }

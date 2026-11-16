@@ -589,6 +589,7 @@ and by `/vrcam reload`.
 | `chromaColor`            | `"#00B140"`     | colour behind the entities with the green screen on                                                                                                                           |
 | `chromaDistance`         | `32`            | blocks around you in which entities are filmed with the green screen on, 0 = all of them                                                                                      |
 | `debugOverlay`           | `false`         | debug overlay on the HUD                                                                                                                                                      |
+| `pauseMode`, `pauseOutput`, `pauseSettings`, `pauseChroma`, `pauseSets`, `pausePalettes`, `pauseMenu` | `true` | which camera buttons the pause menu has, each on its own |
 
 ### PC
 
