@@ -454,5 +454,19 @@
 	"vrcamera.option.seeThroughFullCircle.tooltip": "在方块后透视你的开口是完整的圆形。关闭：在脚下截止，下方可能露出你面前被剖开的地面。",
 	"vrcamera.option.menusFullScreen": "PC：菜单铺满摄像机画面",
 	"vrcamera.option.menusFullScreen.tooltip": "打开物品栏、暂停菜单或其他界面时，摄像机会把你的屏幕铺满整个画面。关闭：摄像机从肩后拍你，菜单作为屏幕挂在你面前。聊天除外。",
-	"key.vrcamera.shot.drone": "镜头：无人机"
+	"key.vrcamera.shot.drone": "镜头：无人机",
+	"vrcamera.option.pauseMode": "ESC 菜单：“模式”按钮",
+	"vrcamera.option.pauseMode.tooltip": "在暂停菜单中显示摄像机的这个按钮。",
+	"vrcamera.option.pauseOutput": "ESC 菜单：“画面输出”按钮",
+	"vrcamera.option.pauseOutput.tooltip": "在暂停菜单中显示摄像机的这个按钮。",
+	"vrcamera.option.pauseSettings": "ESC 菜单：“设置”按钮",
+	"vrcamera.option.pauseSettings.tooltip": "在暂停菜单中显示摄像机的这个按钮。",
+	"vrcamera.option.pauseChroma": "ESC 菜单：“色键”按钮",
+	"vrcamera.option.pauseChroma.tooltip": "在暂停菜单中显示摄像机的这个按钮。",
+	"vrcamera.option.pauseSets": "ESC 菜单：“自由摄像机”按钮",
+	"vrcamera.option.pauseSets.tooltip": "在暂停菜单中显示摄像机的这个按钮。",
+	"vrcamera.option.pausePalettes": "ESC 菜单：“照片调色板”按钮",
+	"vrcamera.option.pausePalettes.tooltip": "在暂停菜单中显示摄像机的这个按钮。",
+	"vrcamera.option.pauseMenu": "ESC 菜单：“VR 摄像机（VR）”按钮",
+	"vrcamera.option.pauseMenu.tooltip": "在暂停菜单中显示摄像机的这个按钮。"
 }

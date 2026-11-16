@@ -454,5 +454,19 @@
 	"vrcamera.option.seeThroughFullCircle.tooltip": "Le trou par lequel on vous voit derrière les blocs est un cercle complet. Non : il s'arrête à vos pieds, en dessous le sol devant vous peut paraître coupé.",
 	"vrcamera.option.menusFullScreen": "PC : les menus remplissent la caméra",
 	"vrcamera.option.menusFullScreen.tooltip": "Tant que l'inventaire, le menu pause ou un autre menu est ouvert, la caméra montre votre écran sur toute l'image. Non : elle vous filme par-dessus l'épaule, le menu en écran devant vous. Pas le chat.",
-	"key.vrcamera.shot.drone": "Plan : drone"
+	"key.vrcamera.shot.drone": "Plan : drone",
+	"vrcamera.option.pauseMode": "Menu Échap : bouton « mode »",
+	"vrcamera.option.pauseMode.tooltip": "Affiche ce bouton de la caméra dans le menu pause.",
+	"vrcamera.option.pauseOutput": "Menu Échap : bouton « sortie d'image »",
+	"vrcamera.option.pauseOutput.tooltip": "Affiche ce bouton de la caméra dans le menu pause.",
+	"vrcamera.option.pauseSettings": "Menu Échap : bouton « réglages »",
+	"vrcamera.option.pauseSettings.tooltip": "Affiche ce bouton de la caméra dans le menu pause.",
+	"vrcamera.option.pauseChroma": "Menu Échap : bouton « incrustation »",
+	"vrcamera.option.pauseChroma.tooltip": "Affiche ce bouton de la caméra dans le menu pause.",
+	"vrcamera.option.pauseSets": "Menu Échap : bouton « caméras libres »",
+	"vrcamera.option.pauseSets.tooltip": "Affiche ce bouton de la caméra dans le menu pause.",
+	"vrcamera.option.pausePalettes": "Menu Échap : bouton « palette photo »",
+	"vrcamera.option.pausePalettes.tooltip": "Affiche ce bouton de la caméra dans le menu pause.",
+	"vrcamera.option.pauseMenu": "Menu Échap : bouton « caméra VR (VR) »",
+	"vrcamera.option.pauseMenu.tooltip": "Affiche ce bouton de la caméra dans le menu pause."
 }

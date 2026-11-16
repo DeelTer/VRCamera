@@ -68,6 +68,13 @@ public final class ConfigScreen {
 				"%.0f", value -> config.chromaDistance = value));
 		general.addEntry(screen.toggle("debugOverlay", config.debugOverlay, defaults.debugOverlay,
 				value -> config.debugOverlay = value));
+		general.addEntry(screen.toggle("pauseMode", config.pauseMode, defaults.pauseMode, value -> config.pauseMode = value));
+		general.addEntry(screen.toggle("pauseOutput", config.pauseOutput, defaults.pauseOutput, value -> config.pauseOutput = value));
+		general.addEntry(screen.toggle("pauseSettings", config.pauseSettings, defaults.pauseSettings, value -> config.pauseSettings = value));
+		general.addEntry(screen.toggle("pauseChroma", config.pauseChroma, defaults.pauseChroma, value -> config.pauseChroma = value));
+		general.addEntry(screen.toggle("pauseSets", config.pauseSets, defaults.pauseSets, value -> config.pauseSets = value));
+		general.addEntry(screen.toggle("pausePalettes", config.pausePalettes, defaults.pausePalettes, value -> config.pausePalettes = value));
+		general.addEntry(screen.toggle("pauseMenu", config.pauseMenu, defaults.pauseMenu, value -> config.pauseMenu = value));
 
 		final ConfigCategory desktop = builder.getOrCreateCategory(Component.translatable("vrcamera.config.desktop"));
 		desktop.addEntry(screen.selector("screenOutput", ScreenOutput.values(), config.screenOutput,
