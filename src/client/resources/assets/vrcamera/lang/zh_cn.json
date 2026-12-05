@@ -502,5 +502,8 @@
 	"vrcamera.gui.list.tune": "⚙",
 	"vrcamera.gui.list.tune.tooltip": "它的窗口：名称、推镜、镜头…",
 	"vrcamera.gui.tune.name": "名称",
-	"vrcamera.gui.tune.name.hint": "字母后显示，留空：无"
+	"vrcamera.gui.tune.name.hint": "字母后显示，留空：无",
+	"vrcamera.option.selfieLensAhead": "VR：自拍镜头在手前方",
+	"vrcamera.option.selfieLensAhead.tooltip": "手持摄像机对着你时，从手前方多少格处拍摄：玩家模型的拳头不会挡住镜头，手臂从画面边缘进入。0：在手的位置。",
+	"key.vrcamera.tune": "正在拍摄的自由摄像机窗口"
 }

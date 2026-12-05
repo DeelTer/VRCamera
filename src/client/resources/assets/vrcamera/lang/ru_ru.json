@@ -502,5 +502,8 @@
 	"vrcamera.gui.list.tune": "⚙",
 	"vrcamera.gui.list.tune.tooltip": "Её окно: имя, наезд, ракурс…",
 	"vrcamera.gui.tune.name": "Имя",
-	"vrcamera.gui.tune.name.hint": "после буквы, пусто — нет"
+	"vrcamera.gui.tune.name.hint": "после буквы, пусто — нет",
+	"vrcamera.option.selfieLensAhead": "VR: объектив селфи перед рукой",
+	"vrcamera.option.selfieLensAhead.tooltip": "На сколько блоков вперёд от руки снимает камера в руке, когда смотрит на вас: кулак модели игрока не закрывает объектив, а рука входит в кадр с края. 0 — снимает прямо из руки.",
+	"key.vrcamera.tune": "Окно снимающей свободной камеры"
 }

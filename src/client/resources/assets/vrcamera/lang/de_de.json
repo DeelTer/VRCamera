@@ -502,5 +502,8 @@
 	"vrcamera.gui.list.tune": "⚙",
 	"vrcamera.gui.list.tune.tooltip": "Ihr Fenster: Name, Zoom, Einstellung…",
 	"vrcamera.gui.tune.name": "Name",
-	"vrcamera.gui.tune.name.hint": "nach dem Buchstaben, leer: keiner"
+	"vrcamera.gui.tune.name.hint": "nach dem Buchstaben, leer: keiner",
+	"vrcamera.option.selfieLensAhead": "VR: Selfie-Linse vor der Hand",
+	"vrcamera.option.selfieLensAhead.tooltip": "Wie viele Blöcke vor der Hand die Kamera in der Hand filmt, wenn sie auf dich zeigt: die Faust deines Spielermodells verdeckt die Linse nicht, der Arm kommt vom Rand ins Bild. 0: an der Hand.",
+	"key.vrcamera.tune": "Fenster der filmenden freien Kamera"
 }
