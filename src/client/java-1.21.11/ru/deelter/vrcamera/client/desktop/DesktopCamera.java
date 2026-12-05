@@ -34,6 +34,7 @@ import ru.deelter.vrcamera.client.config.CameraConfig;
 import ru.deelter.vrcamera.client.config.ScreenOutput;
 import ru.deelter.vrcamera.client.config.ShotConfig;
 import ru.deelter.vrcamera.client.director.Director;
+import ru.deelter.vrcamera.client.gui.CameraTuneScreen;
 import ru.deelter.vrcamera.client.math.CamMath;
 import ru.deelter.vrcamera.client.photo.PhotoAlbum;
 import ru.deelter.vrcamera.client.photo.PhotoStore;
@@ -76,6 +77,18 @@ public final class DesktopCamera {
 	private static final double DRAG_TURN = 0.12;
 	private static final double FREE_AROUND = 64.0;
 	private static final double THROW_SPEED = 4.0;
+	/**
+	 * blocks per second a free camera flies from where it stands to the shot it is tuned to film, and the least and
+	 * most seconds that takes
+	 */
+	private static final double APPROACH_SPEED = 6.0;
+	private static final double APPROACH_SHORTEST = 0.8;
+	private static final double APPROACH_LONGEST = 4.0;
+	/**
+	 * seconds the use key is held at most for a click that opens the tuning of a free camera, held longer it takes
+	 * the camera
+	 */
+	private static final double TUNE_CLICK = 0.25;
 	private static final double GAZE_NEAR = 1.5;
 	/**
 	 * the screen of the big map of Xaero's World Map
@@ -121,9 +134,19 @@ public final class DesktopCamera {
 	private final Subject subject = new Subject();
 	private final Rig rig = new Rig(true);
 	private final FreeCamera free = new FreeCamera();
+	/**
+	 * if the green screen was on before a free camera that is tuned to have it or not began to film, null while
+	 * none such films
+	 */
+	private Boolean chromaBefore;
 	private final CameraGrab grab = new CameraGrab();
 	private final List<Runnable> fromServer = new ArrayList<>();
 	private boolean useWasDown;
+	/**
+	 * the free camera the use key went down at while sneaking, -1 for none: a click opens its tuning
+	 */
+	private int tuneAim = -1;
+	private double tuneHeld;
 	private Mode mode = Mode.OFF;
 	private boolean ownView;
 	private ClientLevel fromServerLevel;
@@ -142,6 +165,16 @@ public final class DesktopCamera {
 	private CameraConfig config;
 	private Director director;
 	private Shot followShot;
+	/**
+	 * the shot the free camera that films is tuned to film, null while it stands where it was put
+	 */
+	private Shot freeShot;
+	private int freeShotOf = -1;
+	/**
+	 * how far the free camera that films a shot is on its way from where it stands to the shot, 1 once there
+	 */
+	private double approach = 1.0;
+	private double approachSeconds;
 	private boolean announceShot;
 	private double revealAmount;
 	private boolean cramped;
@@ -313,6 +346,7 @@ public final class DesktopCamera {
 			addCamera();
 			return;
 		}
+		chromaOf(null);
 		free.save();
 		freeLevel = null;
 		this.mode = mode;
@@ -330,6 +364,7 @@ public final class DesktopCamera {
 		subject.reset();
 		rig.reset();
 		followShot = null;
+		freeShot = null;
 		director = null;
 		pose = null;
 		lastNanos = 0;
@@ -346,6 +381,23 @@ public final class DesktopCamera {
 			say(discarded ? "vrcamera.message.photo.discarded" : "vrcamera.message.photo.others");
 			return;
 		}
+		remove(-1);
+	}
+
+	/**
+	 * takes the free camera of that name away for good, as {@link #removeCamera()} does
+	 */
+	public void removeCamera(String name) {
+		final int camera = cameraNames().indexOf(name.toUpperCase(Locale.ROOT));
+		if (camera >= 0) {
+			remove(camera);
+		}
+	}
+
+	/**
+	 * @param which the camera to take away, -1 for the one the player points at or the one that films
+	 */
+	private void remove(int which) {
 		if (mode != Mode.FREE || freeLevel == null || free.isEmpty()) {
 			return;
 		}
@@ -353,7 +405,7 @@ public final class DesktopCamera {
 			say("vrcamera.message.free.last");
 			return;
 		}
-		int camera = grab.isAiming() ? grab.aimedAt() : free.active();
+		final int camera = which >= 0 ? which : grab.isAiming() ? grab.aimedAt() : free.active();
 		int next = -1;
 		final LocalPlayer player = Minecraft.getInstance().player;
 		if (camera == free.active() && player != null) {
@@ -578,6 +630,83 @@ public final class DesktopCamera {
 		}
 		cutTo(camera);
 		return true;
+	}
+
+	/**
+	 * @return what the free camera of that name does its own way, to be changed and then given to
+	 * {@link #retuned}. Null if there is none
+	 */
+	public CameraTuning tuning(String name) {
+		final int camera = cameraNames().indexOf(name.toUpperCase(Locale.ROOT));
+		return camera < 0 ? null : free.tuning(camera);
+	}
+
+	/**
+	 * @return the field of view of the free camera of that name, the one it zooms from. Null if there is none
+	 */
+	public Double cameraFov(String name) {
+		final int camera = cameraNames().indexOf(name.toUpperCase(Locale.ROOT));
+		return camera < 0 ? null : free.fov(camera);
+	}
+
+	/**
+	 * @return the field of view the free camera of that name shows right now, through a zoom too. Null if there is
+	 * none
+	 */
+	public Double shownFov(String name) {
+		final int camera = cameraNames().indexOf(name.toUpperCase(Locale.ROOT));
+		return camera < 0 ? null : free.shownFov(camera);
+	}
+
+	/**
+	 * the camera that films flies over to the free camera of that name, filming on the way
+	 */
+	public void flyToCamera(String name) {
+		final int camera = cameraNames().indexOf(name.toUpperCase(Locale.ROOT));
+		if (camera >= 0 && camera != free.active()) {
+			grab.release();
+			free.flyTo(camera);
+			say("vrcamera.message.free.point", free.name(camera), free.count());
+		}
+	}
+
+	/**
+	 * keeps what was changed of the free camera of that name
+	 *
+	 * @param fov  field of view it has and zooms from, null to keep the one it has
+	 * @param film to cut to it as well: it films from the start, its zoom too
+	 */
+	public void retuned(String name, Double fov, boolean film) {
+		final int camera = cameraNames().indexOf(name.toUpperCase(Locale.ROOT));
+		if (camera < 0) {
+			return;
+		}
+		if (fov != null) {
+			free.setFov(camera, fov);
+		}
+		free.retuned(camera);
+		if (film) {
+			cutTo(camera);
+		}
+	}
+
+	/**
+	 * the green screen the way the free camera that films is tuned to, and back as it was for one that is not
+	 *
+	 * @param wanted null for as the player has it
+	 */
+	private void chromaOf(Boolean wanted) {
+		if (wanted == null) {
+			if (chromaBefore != null) {
+				ChromaKey.set(chromaBefore);
+				chromaBefore = null;
+			}
+			return;
+		}
+		if (chromaBefore == null) {
+			chromaBefore = ChromaKey.isOn();
+		}
+		ChromaKey.set(wanted);
 	}
 
 	/**
@@ -1490,6 +1619,7 @@ public final class DesktopCamera {
 		if (!hasOwnWindow() || isSteered() || pose == null || mc.screen != null || showsOwnView() ||
 				SheetReach.INSTANCE.isHolding()) {
 			grab.reset();
+			tuneAim = -1;
 			return;
 		}
 		final Vec3 eyes = player.getEyePosition(partialTick);
@@ -1507,7 +1637,28 @@ public final class DesktopCamera {
 		grab.aim(eyes, look, several ? free.count() : 1,
 				camera -> several ? free.position(camera) : pose.position(),
 				camera -> !several || isAround(camera, eyes));
-		if (grab.isAiming() && pressed) {
+		boolean taken = grab.isAiming() && pressed;
+		if (tuneAim >= 0) {
+			tuneHeld += dt;
+			if (!use) {
+				final String name = tuneAim < free.count() ? free.name(tuneAim) : null;
+				tuneAim = -1;
+				if (name != null) {
+					mc.setScreen(new CameraTuneScreen(name));
+				}
+				return;
+			}
+			if (tuneHeld < TUNE_CLICK) {
+				return;
+			}
+			tuneAim = -1;
+			taken = grab.isAiming();
+		} else if (taken && several && mc.options.keyShift.isDown()) {
+			tuneAim = grab.aimedAt();
+			tuneHeld = 0;
+			return;
+		}
+		if (taken) {
 			if (several && grab.aimedAt() != free.active()) {
 
 				free.show(grab.aimedAt());
@@ -1666,6 +1817,12 @@ public final class DesktopCamera {
 		free.bound(rules.throughBlocks() && rules.freeRange() <= 0 ? null : new FreeCamera.Bounds(player.level(),
 				player.getEyePosition(partialTick), rules.throughBlocks(), rules.freeRange()));
 		final Pose filmed = free.pose(dt);
+		chromaOf(free.tuned(free.active()).chroma);
+		final ShotType shot = free.tuned(free.active()).shotType();
+		if (shot != null) {
+			return filmFreeShot(shot, filmed, dt, config);
+		}
+		freeShot = null;
 		if (!free.isGone()) {
 			return filmed;
 		}
@@ -1680,13 +1837,42 @@ public final class DesktopCamera {
 	}
 
 	/**
+	 * A free camera that films a shot the way the director does, following the player, tilted and zoomed as it is
+	 * tuned to. Cut to, it flies from where it stands over to the shot, filming on the way
+	 *
+	 * @param standing where it would be standing, its zoom is taken from there
+	 */
+	private Pose filmFreeShot(ShotType type, Pose standing, double dt, CameraConfig config) {
+		if (freeShot == null || freeShot.type != type || freeShotOf != free.active() || !rig.ready()) {
+			freeShot = new Shot(type, config.shot(type), 1);
+			freeShot.start(subject, config);
+			rig.snap(freeShot, subject);
+			freeShotOf = free.active();
+			approach = 0;
+			approachSeconds = CamMath.clamp(standing.position().distanceTo(rig.position()) / APPROACH_SPEED,
+					APPROACH_SHORTEST, APPROACH_LONGEST);
+		} else if (subject.teleported) {
+			rig.rebase(subject);
+		}
+		freeShot.update(subject, config, dt);
+		rig.update(freeShot, subject, dt, config);
+		final Quaternionf rotation = new Quaternionf(rig.rotation());
+		free.tilt(rotation);
+		final double fov = free.tuned(free.active()).zoomTo == null ? rig.fov() : standing.fov();
+		approach = Math.min(1.0, approach + dt / approachSeconds);
+		final double along = CamMath.smoothstep(approach);
+		return new Pose(standing.position().lerp(rig.position(), along), new Quaternionf(standing.rotation())
+				.slerp(rotation, (float) along), (float) Math.clamp(CamMath.lerp(standing.fov(), fov, along), 1.0, 179.0));
+	}
+
+	/**
 	 * The free camera a player turns to films them, like a host who turns to the camera that is live: no key for
 	 * it. Once per turn, and only after their look stayed there for a moment. A camera picked by hand stays picked
 	 * until they look at another one.
 	 */
 	private void followGaze(LocalPlayer player, float partialTick, double dt, CameraConfig config) {
 
-		if (!config.freeAutoSwitch || flying || free.count() < 2 || lentId != null) {
+		if (flying || free.count() < 2 || lentId != null) {
 			gazeAt = -1;
 			return;
 		}
@@ -1698,7 +1884,7 @@ public final class DesktopCamera {
 			final Vec3 to = free.position(camera).subtract(eyes);
 			double distance = to.length();
 
-			if (distance < GAZE_NEAR || !isAround(camera, eyes)) {
+			if (distance < GAZE_NEAR || !isAround(camera, eyes) || !free.gazes(camera, config.freeAutoSwitch)) {
 				continue;
 			}
 			final double facing = to.dot(look) / distance;

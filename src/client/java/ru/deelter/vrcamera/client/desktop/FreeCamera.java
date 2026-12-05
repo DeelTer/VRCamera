@@ -17,6 +17,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Quaternionf;
+import org.joml.Vector3f;
 import ru.deelter.vrcamera.Vrcamera;
 import ru.deelter.vrcamera.client.config.CameraConfig;
 import ru.deelter.vrcamera.client.math.CamMath;
@@ -58,6 +59,15 @@ final class FreeCamera {
 	private static final double MAX_FOV = 120.0;
 
 	private static final double FOV_WHEEL = 0.08;
+	/**
+	 * seconds a zoom takes when the camera has no time of its own for it
+	 */
+	private static final double ZOOM_SECONDS = 3.0;
+	/**
+	 * degrees a camera that shakes at its most sways by
+	 */
+	private static final double SHAKE_DEGREES = 1.5;
+	private static final CameraTuning AS_SET = new CameraTuning();
 
 	private static final double GLIDE_DRAG = 0.7;
 	private static final double GONE_AFTER = 48.0;
@@ -87,6 +97,11 @@ final class FreeCamera {
 	private double yaw;
 	private double pitch;
 	private double fov = 70.0;
+	/**
+	 * seconds the camera that films has filmed since it was cut to, for its zoom
+	 */
+	private double zoomAge;
+	private double shakeTime;
 
 	/**
 	 * @return the name of the file the cameras of a dimension are kept in
@@ -136,6 +151,7 @@ final class FreeCamera {
 			for (final Spot spot : List.of(given).subList(0, Math.min(given.length, MOST))) {
 				spot.name = String.valueOf((char) ('A' + kept.size()));
 				spot.id = null;
+				spot.sanitize();
 				kept.add(spot);
 			}
 			Files.createDirectories(file.getParent());
@@ -384,6 +400,7 @@ final class FreeCamera {
 		yaw = spot.yaw;
 		pitch = spot.pitch;
 		fov = spot.fov;
+		zoomAge = 0;
 	}
 
 	/**
@@ -567,6 +584,7 @@ final class FreeCamera {
 			yaw = isInFlight() ? from.yaw + Mth.wrapDegrees(spot.yaw - from.yaw) * along : spot.yaw;
 			pitch = from.pitch + (spot.pitch - from.pitch) * along;
 			fov = from.fov + (spot.fov - from.fov) * along;
+			zoomAge = 0;
 			push = Vec3.ZERO;
 			position = bounded(before, position, spot);
 			return new DesktopCamera.Pose(position, rotation(active), (float) fov);
@@ -584,9 +602,113 @@ final class FreeCamera {
 		}
 		yaw += (spot.yaw - yaw) * ease(TURN_EASE, dt);
 		pitch += (spot.pitch - pitch) * ease(TURN_EASE, dt);
-		fov += (spot.fov - fov) * ease(FOV_EASE, dt);
+		zoomAge += dt;
+		fov += (zoomed(spot) - fov) * ease(FOV_EASE, dt);
 		position = bounded(before, position, spot);
-		return new DesktopCamera.Pose(position, rotation(active), (float) fov);
+		return new DesktopCamera.Pose(position, filmedRotation(spot, dt), (float) fov);
+	}
+
+	/**
+	 * @return the field of view of a camera that films, on its way from its own one to the one it zooms to
+	 */
+	private double zoomed(Spot spot) {
+		final CameraTuning tuning = tuned(spot);
+		if (tuning.zoomTo == null) {
+			return spot.fov;
+		}
+		final double seconds = tuning.zoomSeconds == null ? ZOOM_SECONDS : tuning.zoomSeconds;
+		final double along = seconds <= 0 ? 1.0 : CamMath.smoothstep(Math.min(1.0, zoomAge / seconds));
+		return spot.fov + (CamMath.clamp(tuning.zoomTo, MIN_FOV, MAX_FOV) - spot.fov) * along;
+	}
+
+	/**
+	 * @return where the camera that films looks, swaying and tilted the way it is tuned to
+	 */
+	private Quaternionf filmedRotation(Spot spot, double dt) {
+		final CameraTuning tuning = tuned(spot);
+		final double shake = tuning.shake == null ? 0.0 : CamMath.clamp(tuning.shake, 0.0, 1.0) * SHAKE_DEGREES;
+		shakeTime += dt;
+		final double swayYaw = shake * (Math.sin(shakeTime * 1.3) + 0.5 * Math.sin(shakeTime * 3.1 + 1.0));
+		final double swayPitch = shake * (Math.sin(shakeTime * 1.7 + 2.0) + 0.5 * Math.sin(shakeTime * 2.9));
+		final Vec3 ahead = forward(yaw + swayYaw, pitch + swayPitch);
+		final Quaternionf rotation = new Quaternionf();
+		CamMath.lookRotation(ahead, rotation);
+		if (tuning.roll != null) {
+			new Quaternionf().rotateAxis((float) Math.toRadians(tuning.roll), (float) ahead.x, (float) ahead.y,
+					(float) ahead.z).mul(rotation, rotation);
+		}
+		return rotation;
+	}
+
+	private static CameraTuning tuned(Spot spot) {
+		return spot.tuning == null ? AS_SET : spot.tuning;
+	}
+
+	/**
+	 * @return what a camera does its own way, not to be changed
+	 */
+	CameraTuning tuned(int camera) {
+		return tuned(spots.get(camera));
+	}
+
+	/**
+	 * @return what a camera does its own way, to be changed and then given to {@link #retuned}
+	 */
+	CameraTuning tuning(int camera) {
+		final Spot spot = spots.get(camera);
+		if (spot.tuning == null) {
+			spot.tuning = new CameraTuning();
+		}
+		return spot.tuning;
+	}
+
+	/**
+	 * keeps what was changed of how a camera does things
+	 */
+	void retuned(int camera) {
+		final Spot spot = spots.get(camera);
+		spot.sanitize();
+		save();
+	}
+
+	/**
+	 * @return the field of view a camera shows right now: the one that films may be on its way through a zoom
+	 */
+	double shownFov(int camera) {
+		return camera == active ? fov : spots.get(camera).fov;
+	}
+
+	double fov(int camera) {
+		return spots.get(camera).fov;
+	}
+
+	/**
+	 * @param fov field of view the camera has, and zooms from
+	 */
+	void setFov(int camera, double fov) {
+		if (Double.isFinite(fov)) {
+			spots.get(camera).fov = CamMath.clamp(fov, MIN_FOV, MAX_FOV);
+		}
+	}
+
+	/**
+	 * @param rotation where the camera that films looks, for one that films a shot: tilted the way it is tuned to
+	 */
+	void tilt(Quaternionf rotation) {
+		final Double roll = spots.isEmpty() ? null : tuned(active).roll;
+		if (roll != null) {
+			final Vector3f ahead = rotation.transform(new Vector3f(0, 0, 1));
+			new Quaternionf().rotateAxis((float) Math.toRadians(roll), ahead).mul(rotation, rotation);
+		}
+	}
+
+	/**
+	 * @param usual if the cameras start to film when the player looks at them, as the settings say
+	 * @return if this one does
+	 */
+	boolean gazes(int camera, boolean usual) {
+		final Boolean gaze = tuned(camera).gaze;
+		return gaze == null ? usual : gaze;
 	}
 
 	/**
@@ -670,6 +792,7 @@ final class FreeCamera {
 				}
 				if (kept != null) {
 					for (final Spot spot : List.of(kept).subList(0, Math.min(kept.length, MOST))) {
+						spot.sanitize();
 						if (spot.name == null) {
 							spot.name = freeName();
 						}
@@ -700,6 +823,7 @@ final class FreeCamera {
 		if (file == null) {
 			return;
 		}
+		spots.forEach(Spot::sanitize);
 		settle();
 		try {
 			Files.createDirectories(file.getParent());
@@ -711,7 +835,7 @@ final class FreeCamera {
 				written = all;
 			}
 			Files.writeString(file, GSON.toJson(written), StandardCharsets.UTF_8);
-		} catch (IOException e) {
+		} catch (IOException | RuntimeException e) {
 			Vrcamera.LOGGER.warn("VRCamera: can't write the cameras to {}", file, e);
 		}
 	}
@@ -775,6 +899,27 @@ final class FreeCamera {
 		private double fov;
 
 		private String id;
+		private CameraTuning tuning;
+
+		/**
+		 * puts what can't be right back into range, after the camera was read from a file or a text someone gave
+		 */
+		private void sanitize() {
+			if (!Double.isFinite(x) || !Double.isFinite(y) || !Double.isFinite(z)) {
+				x = 0;
+				y = 0;
+				z = 0;
+			}
+			yaw = Double.isFinite(yaw) ? yaw : 0;
+			pitch = Double.isFinite(pitch) ? CamMath.clamp(pitch, -MAX_PITCH, MAX_PITCH) : 0;
+			fov = Double.isFinite(fov) ? CamMath.clamp(fov, MIN_FOV, MAX_FOV) : 70.0;
+			if (tuning != null) {
+				tuning.sanitize();
+				if (tuning.isEmpty()) {
+					tuning = null;
+				}
+			}
+		}
 
 		private transient Entity carrier;
 		private transient Vec3 seat;

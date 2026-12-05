@@ -1,9 +1,11 @@
 package ru.deelter.vrcamera.client;
 
 import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
@@ -14,6 +16,7 @@ import net.minecraft.network.chat.Component;
 import ru.deelter.vrcamera.client.config.CameraConfig;
 import ru.deelter.vrcamera.client.config.Pace;
 import ru.deelter.vrcamera.client.config.ScreenOutput;
+import ru.deelter.vrcamera.client.desktop.CameraTuning;
 import ru.deelter.vrcamera.client.desktop.ChromaKey;
 import ru.deelter.vrcamera.client.desktop.DesktopCamera;
 import ru.deelter.vrcamera.client.desktop.OutputWindow;
@@ -26,6 +29,8 @@ import ru.deelter.vrcamera.client.shot.ShotType;
 
 import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.regex.Pattern;
 
@@ -37,6 +42,10 @@ import java.util.regex.Pattern;
  */
 public final class VrcamCommand {
 	private static final int DONE = 1;
+	/**
+	 * how many cameras of other players were shown before /vrcam others off
+	 */
+	private static double othersBefore;
 	private static final String MAP_PALETTE = "map";
 	/**
 	 * at the end of the address of /vrcam load: the picture is put in the palette of the player, as a photo is
@@ -150,6 +159,9 @@ public final class VrcamCommand {
 					ChromaKey.isOn() ? "vrcamera.command.chroma.on" : "vrcamera.command.chroma.off"));
 			return DONE;
 		}));
+		root.then(ClientCommandManager.literal("others")
+				.then(ClientCommandManager.literal("off").executes(context -> othersCameras(context.getSource(), false)))
+				.then(ClientCommandManager.literal("on").executes(context -> othersCameras(context.getSource(), true))));
 		root.then(ClientCommandManager.literal("reload").executes(context -> {
 			if (Vr.INSTALLED) {
 				Vive.reloadConfig();
@@ -190,6 +202,7 @@ public final class VrcamCommand {
 					return DONE;
 				}))
 				.then(shots())
+				.then(tune())
 				.then(ClientCommandManager.literal("manual").executes(context -> manual(context.getSource())))
 				.then(ClientCommandManager.literal("set")
 						.executes(context -> cameraSet(context.getSource(), ""))
@@ -227,6 +240,129 @@ public final class VrcamCommand {
 					}
 					return DONE;
 				}))));
+	}
+
+	/**
+	 * /cam tune: what one free camera does its own way, a zoom, a sway, a tilt. It films from the start right after,
+	 * so that one line, bound to a key, gives a take
+	 */
+	private static LiteralArgumentBuilder<FabricClientCommandSource> tune() {
+		final RequiredArgumentBuilder<FabricClientCommandSource, String> camera = ClientCommandManager.argument("name",
+				StringArgumentType.word()).suggests((context, builder) -> {
+			DesktopCamera.INSTANCE.cameraNames().forEach(builder::suggest);
+			return builder.buildFuture();
+		}).executes(context -> tuned(context, null, tuning -> {
+		}));
+		camera.then(ClientCommandManager.literal("zoom")
+				.then(ClientCommandManager.literal("off").executes(context -> tuned(context, null, tuning -> {
+					tuning.zoomTo = null;
+					tuning.zoomSeconds = null;
+				})))
+				.then(ClientCommandManager.literal("to").then(ClientCommandManager.argument("to", DoubleArgumentType.doubleArg(10, 120))
+						.executes(context -> zoomOn(context, null))
+						.then(ClientCommandManager.argument("seconds", DoubleArgumentType.doubleArg(0, 600))
+								.executes(context -> zoomOn(context,
+										DoubleArgumentType.getDouble(context, "seconds"))))))
+				.then(ClientCommandManager.argument("from", DoubleArgumentType.doubleArg(10, 120))
+						.then(ClientCommandManager.argument("to", DoubleArgumentType.doubleArg(10, 120))
+								.executes(context -> zoom(context, null))
+								.then(ClientCommandManager.argument("seconds", DoubleArgumentType.doubleArg(0, 600))
+										.executes(context -> zoom(context,
+												DoubleArgumentType.getDouble(context, "seconds")))))));
+		camera.then(ClientCommandManager.literal("fov").then(ClientCommandManager.argument("fov", DoubleArgumentType.doubleArg(10, 120))
+				.executes(context -> tuned(context, DoubleArgumentType.getDouble(context, "fov"), tuning -> {
+				}))));
+		camera.then(ClientCommandManager.literal("shake")
+				.then(ClientCommandManager.literal("off").executes(context -> tuned(context, null, tuning -> tuning.shake = null)))
+				.then(ClientCommandManager.argument("amount", DoubleArgumentType.doubleArg(0, 1)).executes(context -> tuned(context,
+						null, tuning -> tuning.shake = DoubleArgumentType.getDouble(context, "amount")))));
+		camera.then(ClientCommandManager.literal("roll").then(ClientCommandManager.argument("degrees", DoubleArgumentType.doubleArg(-180, 180))
+				.executes(context -> tuned(context, null, tuning -> {
+					final double degrees = DoubleArgumentType.getDouble(context, "degrees");
+					tuning.roll = degrees == 0 ? null : degrees;
+				}))));
+		final LiteralArgumentBuilder<FabricClientCommandSource> shot = ClientCommandManager.literal("shot")
+				.then(ClientCommandManager.literal("off").executes(context -> tuned(context, null, tuning -> tuning.setShot(null))));
+		for (final ShotType type : CameraTuning.SHOTS) {
+			shot.then(ClientCommandManager.literal(name(type)).executes(context -> tuned(context, null,
+					tuning -> tuning.setShot(type))));
+		}
+		camera.then(shot);
+		camera.then(choice("gaze", (tuning, value) -> tuning.gaze = value));
+		camera.then(choice("chroma", (tuning, value) -> tuning.chroma = value));
+		camera.then(ClientCommandManager.literal("reset").executes(context -> tuned(context, null, tuning -> {
+			tuning.zoomTo = null;
+			tuning.zoomSeconds = null;
+			tuning.shake = null;
+			tuning.roll = null;
+			tuning.gaze = null;
+			tuning.chroma = null;
+			tuning.shot = null;
+		})));
+		return ClientCommandManager.literal("tune").then(camera);
+	}
+
+	private static int zoom(CommandContext<FabricClientCommandSource> context, Double seconds) {
+		return tuned(context, DoubleArgumentType.getDouble(context, "from"), tuning -> {
+			tuning.zoomTo = DoubleArgumentType.getDouble(context, "to");
+			tuning.zoomSeconds = seconds;
+		});
+	}
+
+	/**
+	 * zooms on from the field of view the camera shows right now, so that a second zoom carries on the first
+	 */
+	private static int zoomOn(CommandContext<FabricClientCommandSource> context, Double seconds) {
+		final String name = StringArgumentType.getString(context, "name");
+		return tuned(context, DesktopCamera.INSTANCE.shownFov(name), tuning -> {
+			tuning.zoomTo = DoubleArgumentType.getDouble(context, "to");
+			tuning.zoomSeconds = seconds;
+		});
+	}
+
+	/**
+	 * @return on, off, or as the settings say
+	 */
+	private static LiteralArgumentBuilder<FabricClientCommandSource> choice(String name,
+			BiConsumer<CameraTuning, Boolean> set) {
+		return ClientCommandManager.literal(name)
+				.then(ClientCommandManager.literal("on").executes(context -> tuned(context, null, tuning -> set.accept(tuning, true))))
+				.then(ClientCommandManager.literal("off").executes(context -> tuned(context, null, tuning -> set.accept(tuning, false))))
+				.then(ClientCommandManager.literal("default").executes(context -> tuned(context, null,
+						tuning -> set.accept(tuning, null))));
+	}
+
+	/**
+	 * @param fov field of view the camera gets and zooms from, null to keep its own
+	 */
+	private static int tuned(CommandContext<FabricClientCommandSource> context, Double fov,
+			Consumer<CameraTuning> change) {
+		final String name = StringArgumentType.getString(context, "name");
+		final CameraTuning tuning = DesktopCamera.INSTANCE.tuning(name);
+		if (tuning == null) {
+			context.getSource().sendError(Component.translatable("vrcamera.command.cam.none", name));
+			return 0;
+		}
+		change.accept(tuning);
+		DesktopCamera.INSTANCE.retuned(name, fov, true);
+		return DONE;
+	}
+
+	/**
+	 * Hides the cameras of the other players and shows them again, as many as before. Only for this player, the
+	 * others see theirs as ever
+	 */
+	private static int othersCameras(FabricClientCommandSource source, boolean shown) {
+		final CameraConfig config = CameraConfig.current();
+		if (shown) {
+			config.othersCameras = othersBefore > 0 ? othersBefore : new CameraConfig().othersCameras;
+		} else if (config.othersCameras > 0) {
+			othersBefore = config.othersCameras;
+			config.othersCameras = 0;
+		}
+		config.save();
+		source.sendFeedback(Component.translatable(shown ? "vrcamera.command.others.on" : "vrcamera.command.others.off"));
+		return DONE;
 	}
 
 	static String name(Enum<?> value) {
