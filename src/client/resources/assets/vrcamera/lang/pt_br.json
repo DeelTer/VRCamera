@@ -494,5 +494,13 @@
 	"vrcamera.command.others.on": "Câmeras de outros jogadores visíveis",
 	"vrcamera.gui.tune.shot": "Plano: %s",
 	"vrcamera.gui.tune.shot.none": "parada",
-	"vrcamera.gui.tune.shot.tooltip": "A câmera filma este plano como o diretor e segue você. Parada: fica onde você a colocou."
+	"vrcamera.gui.tune.shot.tooltip": "A câmera filma este plano como o diretor e segue você. Parada: fica onde você a colocou.",
+	"vrcamera.gui.list": "Câmeras livres",
+	"vrcamera.gui.list.none": "Não há câmeras livres aqui",
+	"vrcamera.gui.list.show": "Filmar com esta câmera",
+	"vrcamera.gui.list.fly": "Voar",
+	"vrcamera.gui.list.tune": "⚙",
+	"vrcamera.gui.list.tune.tooltip": "Sua janela: nome, zoom, plano…",
+	"vrcamera.gui.tune.name": "Nome",
+	"vrcamera.gui.tune.name.hint": "após a letra, vazio: nenhum"
 }

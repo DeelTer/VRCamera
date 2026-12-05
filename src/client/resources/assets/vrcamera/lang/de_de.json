@@ -494,5 +494,13 @@
 	"vrcamera.command.others.on": "Kameras anderer Spieler eingeblendet",
 	"vrcamera.gui.tune.shot": "Einstellung: %s",
 	"vrcamera.gui.tune.shot.none": "steht",
-	"vrcamera.gui.tune.shot.tooltip": "Die Kamera filmt diese Einstellung wie der Regisseur und folgt dir. Steht: sie bleibt, wo du sie hingestellt hast."
+	"vrcamera.gui.tune.shot.tooltip": "Die Kamera filmt diese Einstellung wie der Regisseur und folgt dir. Steht: sie bleibt, wo du sie hingestellt hast.",
+	"vrcamera.gui.list": "Freie Kameras",
+	"vrcamera.gui.list.none": "Hier gibt es keine freien Kameras",
+	"vrcamera.gui.list.show": "Mit dieser Kamera filmen",
+	"vrcamera.gui.list.fly": "Fliegen",
+	"vrcamera.gui.list.tune": "⚙",
+	"vrcamera.gui.list.tune.tooltip": "Ihr Fenster: Name, Zoom, Einstellung…",
+	"vrcamera.gui.tune.name": "Name",
+	"vrcamera.gui.tune.name.hint": "nach dem Buchstaben, leer: keiner"
 }
