@@ -421,6 +421,9 @@ at your eyes if none is nearby.
 |---------------------------------------|-------------------------------------------------------------------------|
 | Add a camera                          | `N`, `/cam add`, or `/vrcam screen free` again                          |
 | Cut to a camera                       | left-click its model, `/cam show B`, or `1`–`9` for A–I in the camera window |
+| Tune one camera, it films from the start right after | `/cam tune B zoom 70 30 5` (from fov 70 to 30 in 5 s), `zoom to 100 3` (on from where it is now, so a second zoom carries on the first), `zoom off`, `fov 60`, `shot front` (films that shot like the director, following you; `shot off` stands still again), `shake 0.5`, `roll 10`, `gaze on/off/default`, `chroma on/off/default`, `reset`; `/cam tune B` alone films it from the start again |
+| Tune one camera in a window | sneak and click it with the use key; held longer it is taken as usual |
+| Hide the cameras of other players | `/vrcam others off`, back with `/vrcam others on` |
 | Next camera within 64 blocks          | `F7` or `/cam next`                                                     |
 | Fly to the next camera                | `/cam fly` or the unbound fly-to-next key                               |
 | Bring the active camera to your eyes  | the unbound summon key                                                  |

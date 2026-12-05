@@ -1,0 +1,912 @@
+{
+  ".github/scripts/release_plan.py": {
+    "mtime": 1793831734.1739347,
+    "ast_hash": "4c6b5d8b0ec7233e1ae9640385988712",
+    "semantic_hash": ""
+  },
+  ".github/scripts/test_release_plan.py": {
+    "mtime": 1793831734.174435,
+    "ast_hash": "1ffa75512a53057be3f77ac0eb71436a",
+    "semantic_hash": ""
+  },
+  "build.gradle": {
+    "mtime": 1793831734.1779363,
+    "ast_hash": "b67f3d8ceab86cf664d0bb3ee9c61778",
+    "semantic_hash": ""
+  },
+  "gradle/curseforge.gradle": {
+    "mtime": 1793831734.1799362,
+    "ast_hash": "34da2d29f9734ad26438aa642a1925d0",
+    "semantic_hash": ""
+  },
+  "gradlew": {
+    "mtime": 1791150721.8181558,
+    "ast_hash": "794669d78aef1dd5c7d889ef618b311a",
+    "semantic_hash": ""
+  },
+  "plugin/build.gradle": {
+    "mtime": 1791395023.6377068,
+    "ast_hash": "5cdbdda323566b198a06661d7069c349",
+    "semantic_hash": ""
+  },
+  "plugin/src/main/java/ru/deelter/vrcamera/sync/plugin/LooseSheets.java": {
+    "mtime": 1791630291.5751886,
+    "ast_hash": "0cb9213234c564ae823787c436e7524e",
+    "semantic_hash": ""
+  },
+  "plugin/src/main/java/ru/deelter/vrcamera/sync/plugin/PhotoList.java": {
+    "mtime": 1791721201.8494027,
+    "ast_hash": "ea4d1ef830640575c975b44f0df379d7",
+    "semantic_hash": ""
+  },
+  "plugin/src/main/java/ru/deelter/vrcamera/sync/plugin/SheetStore.java": {
+    "mtime": 1791721201.83195,
+    "ast_hash": "8a1b3010484f7b4762f89ea87ccc785d",
+    "semantic_hash": ""
+  },
+  "plugin/src/main/java/ru/deelter/vrcamera/sync/plugin/StoredSheet.java": {
+    "mtime": 1791630291.578209,
+    "ast_hash": "30d9d31d69b4226821d0abeda8c5578c",
+    "semantic_hash": ""
+  },
+  "plugin/src/main/java/ru/deelter/vrcamera/sync/plugin/SyncPlugin.java": {
+    "mtime": 1792007485.8699968,
+    "ast_hash": "ad1d9dd43b40dcfe2a8b5415532012f5",
+    "semantic_hash": ""
+  },
+  "plugin/src/main/java/ru/deelter/vrcamera/sync/plugin/api/CameraApi.java": {
+    "mtime": 1791666697.5279675,
+    "ast_hash": "99baec5ca99fdb3438570d9c1a3bab2b",
+    "semantic_hash": ""
+  },
+  "plugin/src/main/java/ru/deelter/vrcamera/sync/plugin/api/CameraView.java": {
+    "mtime": 1791481676.3436444,
+    "ast_hash": "1e97938d2713aa9c5c88f185164f36cb",
+    "semantic_hash": ""
+  },
+  "plugin/src/main/java/ru/deelter/vrcamera/sync/plugin/event/CameraSwitchEvent.java": {
+    "mtime": 1791630291.5756896,
+    "ast_hash": "623d1788b60f0d4388169912754e19f5",
+    "semantic_hash": ""
+  },
+  "plugin/src/main/java/ru/deelter/vrcamera/sync/plugin/event/PhotoPinEvent.java": {
+    "mtime": 1791481676.3446448,
+    "ast_hash": "e3df5b81e5ce0ad4b54a0286f2bf0ddc",
+    "semantic_hash": ""
+  },
+  "plugin/src/main/java/ru/deelter/vrcamera/sync/plugin/event/PhotoTakeEvent.java": {
+    "mtime": 1791481676.3456426,
+    "ast_hash": "8eb1d0674bd447c67e15d63ea83e203f",
+    "semantic_hash": ""
+  },
+  "settings.gradle": {
+    "mtime": 1791225550.4735203,
+    "ast_hash": "a398361c83d21a811744ee6a31fa21fd",
+    "semantic_hash": ""
+  },
+  "src/client/java-26.2/ru/deelter/vrcamera/client/desktop/GameFrame.java": {
+    "mtime": 1791630163.6892908,
+    "ast_hash": "8c5f797418a2e68a7ef1c82446f94d19",
+    "semantic_hash": ""
+  },
+  "src/client/java-26.2/ru/deelter/vrcamera/client/desktop/OutputWindow.java": {
+    "mtime": 1791719834.6552875,
+    "ast_hash": "dd93fe0f1ae46a9000723be76871e420",
+    "semantic_hash": ""
+  },
+  "src/client/java-26.2/ru/deelter/vrcamera/client/desktop/TargetTexture.java": {
+    "mtime": 1791630163.6897905,
+    "ast_hash": "f051e5c687047488d46e9214bcf9be42",
+    "semantic_hash": ""
+  },
+  "src/client/java-26.2/ru/deelter/vrcamera/mixin/client/GuiRendererMixin.java": {
+    "mtime": 1792412858.7705514,
+    "ast_hash": "09013ab49a4608922eb50d160d8bce78",
+    "semantic_hash": ""
+  },
+  "src/client/java-26.3/ru/deelter/vrcamera/client/desktop/GameFrame.java": {
+    "mtime": 1791630163.6909895,
+    "ast_hash": "6f4f7730c297e0e39c189b4ecb7e29f5",
+    "semantic_hash": ""
+  },
+  "src/client/java-26.3/ru/deelter/vrcamera/client/desktop/OutputWindow.java": {
+    "mtime": 1791719834.6552875,
+    "ast_hash": "40785106bc515ef4dfafc57816c7d597",
+    "semantic_hash": ""
+  },
+  "src/client/java-26.3/ru/deelter/vrcamera/client/desktop/TargetTexture.java": {
+    "mtime": 1791630163.6920173,
+    "ast_hash": "445e8bb98906c52b91c7e44d785d5d07",
+    "semantic_hash": ""
+  },
+  "src/client/java-26.3/ru/deelter/vrcamera/mixin/client/GuiRendererMixin.java": {
+    "mtime": 1792412858.7715495,
+    "ast_hash": "c7208222f1c831343ede5c4de31c1008",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/CameraController.java": {
+    "mtime": 1791979560.589836,
+    "ast_hash": "4163a1ff3b4cc982564e95b1b73edbe2",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/CameraEffects.java": {
+    "mtime": 1791630330.7572777,
+    "ast_hash": "0eabad482b8d30cd064b6c4dc5b2d645",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/CameraIndicator.java": {
+    "mtime": 1791668621.898727,
+    "ast_hash": "e0180162fbff8596df6e501b95ae8747",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/CameraPull.java": {
+    "mtime": 1791630291.5873868,
+    "ast_hash": "13b8995991aea738488052bf746fcf77",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/CameraShutter.java": {
+    "mtime": 1791630291.5873868,
+    "ast_hash": "a4121b6b821563e385639d12b07ae3e4",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/SecondButton.java": {
+    "mtime": 1791630417.0927143,
+    "ast_hash": "e5c2e24f3e802001891292063358d528",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/SelfieScreen.java": {
+    "mtime": 1791630372.7449696,
+    "ast_hash": "21e63a731a0c99dc9385b13809e1f7a5",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/SheetGrab.java": {
+    "mtime": 1791630372.7479122,
+    "ast_hash": "5c611e763707c1bbb2de919996fb9ad2",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/Vive.java": {
+    "mtime": 1791630291.5884058,
+    "ast_hash": "79fd0a99ec105f5b415752197700ab5f",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/Vr.java": {
+    "mtime": 1791478875.277758,
+    "ast_hash": "c7ee6434d07db3a70363397de93f1cd2",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/VrCommands.java": {
+    "mtime": 1791630163.644158,
+    "ast_hash": "91a306fd44db1f3464f9ef2c7f75140d",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/VrcamCommand.java": {
+    "mtime": 1791978343.6982257,
+    "ast_hash": "a26cec4d3ae25be7c667d84fc8c39cb9",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/VrcameraClient.java": {
+    "mtime": 1794870038.0556881,
+    "ast_hash": "770fc926437d918fd9c6c0d04be9b647",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/config/AimView.java": {
+    "mtime": 1792258895.1995509,
+    "ast_hash": "a2fed5dd16c0a0139803faaafbb62b81",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/config/CameraConfig.java": {
+    "mtime": 1794870038.0586884,
+    "ast_hash": "222d06bb967892c2764ce22b03382f76",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/config/JumpSteady.java": {
+    "mtime": 1791630163.6451757,
+    "ast_hash": "d41ea5d7c6c9f74514f75c5d6ebd541b",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/config/Marker.java": {
+    "mtime": 1791478747.226419,
+    "ast_hash": "891f0b14d9a4b2acd787b5abc39476ae",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/config/Pace.java": {
+    "mtime": 1791481676.3541574,
+    "ast_hash": "8cf64541a993b0c9d7c624464503847a",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/config/PhotoGesture.java": {
+    "mtime": 1791478747.234916,
+    "ast_hash": "893bee093e9daa2c7f8934bc9b3a7be5",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/config/PullStyle.java": {
+    "mtime": 1791478747.3089297,
+    "ast_hash": "8decd13a158f00d18e280118c40f53f8",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/config/ScreenOutput.java": {
+    "mtime": 1791478747.0029097,
+    "ast_hash": "b0debdbfb39c74b5ef4888a00b6ab017",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/config/ShotConfig.java": {
+    "mtime": 1792963694.4495754,
+    "ast_hash": "87ded6d678ceb8d0e2e0a16cbfb85299",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/config/Transition.java": {
+    "mtime": 1791478747.4131198,
+    "ast_hash": "3ac829894388213dc36d50b5c596f31a",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/desktop/Box.java": {
+    "mtime": 1791481676.3551574,
+    "ast_hash": "4654d673f42efd6de8153a079b7d08ea",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/desktop/CameraGrab.java": {
+    "mtime": 1792320458.039139,
+    "ast_hash": "8e1a865b9056d19ec422a561b96481d8",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/desktop/CameraHints.java": {
+    "mtime": 1791671410.585049,
+    "ast_hash": "8419d8e4d85823e27dfc0a19e67c86d0",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/desktop/CameraHud.java": {
+    "mtime": 1792317243.4519937,
+    "ast_hash": "bb5806989d9dc11920ef3d339cc6566a",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/desktop/ChromaKey.java": {
+    "mtime": 1791630330.7623162,
+    "ast_hash": "7f790e167499699e9a4d7dd63ecffea4",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/desktop/CloudSlots.java": {
+    "mtime": 1791978771.4467757,
+    "ast_hash": "7b705a9cfcf5748b3fda98e19a7a56a1",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/desktop/DesktopCamera.java": {
+    "mtime": 1792963694.4585822,
+    "ast_hash": "5ef5e3137392709a268272878989d5a4",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/desktop/DesktopGui.java": {
+    "mtime": 1791995644.669502,
+    "ast_hash": "5aaca3edfe6bba3392c5bcf1c89f7c12",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/desktop/DirectorPass.java": {
+    "mtime": 1792796440.1667314,
+    "ast_hash": "d981cd3e825169d6c674794e7b6635c8",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/desktop/DitheredBlocks.java": {
+    "mtime": 1791545681.3927972,
+    "ast_hash": "f2a608c17e506c5d6a3aba07ffa6c29f",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/desktop/FlawlessFrames.java": {
+    "mtime": 1791630163.6533518,
+    "ast_hash": "c3181534c761af2d9870a63f24f1c643",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/desktop/FrameGuide.java": {
+    "mtime": 1791630163.6543715,
+    "ast_hash": "aa5cdae9447edde8469608cf7d8e12d5",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/desktop/FreeCamera.java": {
+    "mtime": 1791995686.5336423,
+    "ast_hash": "824b8d3f408f70258331a7fdcb18a877",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/desktop/HudWindow.java": {
+    "mtime": 1792794325.24865,
+    "ast_hash": "d215d7a632bbb263bbffe870baf8fbc9",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/desktop/PictureBlit.java": {
+    "mtime": 1791630417.095265,
+    "ast_hash": "708ae906610eb272104ce1034d31479e",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/desktop/PlayerEars.java": {
+    "mtime": 1791668621.937696,
+    "ast_hash": "e0fe735aebd2b27ddfce6a79b83857d3",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/desktop/SeeThrough.java": {
+    "mtime": 1791978530.5041473,
+    "ast_hash": "1eed170e285e0b1f0c9a6becf2f225db",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/desktop/SheetReach.java": {
+    "mtime": 1791671440.3530054,
+    "ast_hash": "adca1c173ae897d93f0bf5879dd9d69a",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/desktop/ViewBob.java": {
+    "mtime": 1791630163.6574266,
+    "ast_hash": "0b08340e77c3d3014c21617a6cb0d579",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/desktop/WindowInput.java": {
+    "mtime": 1791719834.4316847,
+    "ast_hash": "e2495f76e4377ba45e2735727c7aa1a9",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/desktop/WindowPlace.java": {
+    "mtime": 1791630163.6574266,
+    "ast_hash": "73d9c8f8171a4e245fe09ce7f7b5a77d",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/director/Context.java": {
+    "mtime": 1791478747.1844182,
+    "ast_hash": "f3e112d1460af6fccd7db22b7a2a5fc7",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/director/Director.java": {
+    "mtime": 1792963700.2324328,
+    "ast_hash": "d0de86b0d62316732e83c85582a2399c",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/figura/EyeContact.java": {
+    "mtime": 1791481676.3626573,
+    "ast_hash": "d33dd6a63f26aede103c63d553a7199f",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/figura/FiguraEyes.java": {
+    "mtime": 1791481676.363158,
+    "ast_hash": "4466b132941f5641fc5364f573d5c149",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/gui/CameraDebug.java": {
+    "mtime": 1791630163.6604764,
+    "ast_hash": "f51f9b945679a146d4105b07b0806fd0",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/gui/CameraMenuScreen.java": {
+    "mtime": 1791978343.702726,
+    "ast_hash": "8db74260c1c1410d4815adb9abbca793",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/gui/CameraSetsScreen.java": {
+    "mtime": 1791630372.7468967,
+    "ast_hash": "954c650f0c1c0c7e54d28ff76f533520",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/gui/ClothConfig.java": {
+    "mtime": 1791978343.6947186,
+    "ast_hash": "59970ef30c9ff2eeb1e54c39ce1ed143",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/gui/ConfigScreen.java": {
+    "mtime": 1794870038.061687,
+    "ast_hash": "a400c932babf74d968eb40f9128b226a",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/gui/DebugOverlay.java": {
+    "mtime": 1791481676.365164,
+    "ast_hash": "16e248e632bcb58f54ace5fe7abb777f",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/gui/ModMenuIntegration.java": {
+    "mtime": 1791978343.703226,
+    "ast_hash": "a1280aa007495b0820fc5e393125aebb",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/gui/ModePicker.java": {
+    "mtime": 1791982973.4929483,
+    "ast_hash": "814c0af002d9de8e0667ca85c98125f2",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/gui/NoClothScreen.java": {
+    "mtime": 1791982973.441932,
+    "ast_hash": "067ec2f68e1773ed3dd3ce113377f544",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/gui/PaletteSample.java": {
+    "mtime": 1791675825.432387,
+    "ast_hash": "a095a08e40340ebe8f5728de32b254ed",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/gui/PalettesScreen.java": {
+    "mtime": 1791995644.6786191,
+    "ast_hash": "f3fc278f1315dbab8ce381a17371359b",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/gui/PhotoPreview.java": {
+    "mtime": 1791673869.3681273,
+    "ast_hash": "ea6fcd84ff213dc62f67361ef7a0890b",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/math/CamMath.java": {
+    "mtime": 1791630291.578209,
+    "ast_hash": "8396cb033461995e2c9d0ebc8d4ad430",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/math/PoseTrail.java": {
+    "mtime": 1791630163.6635652,
+    "ast_hash": "c791f24e6263a9d3b02971b7ab4b42a9",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/math/Smooth.java": {
+    "mtime": 1791481676.3666635,
+    "ast_hash": "e6696f73735a73d0eaff92903bd30977",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/math/SmoothAngle.java": {
+    "mtime": 1791481676.367162,
+    "ast_hash": "ded8e7e80bb9f719570f2a7cb4017bb6",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/math/SmoothVec.java": {
+    "mtime": 1791481676.3676639,
+    "ast_hash": "aabd7fd5fd96e176530757d89d1a9a21",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/photo/CameraFlashes.java": {
+    "mtime": 1791630163.6645787,
+    "ast_hash": "f08524f9927f1738f4a089bb44c19db0",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/photo/CustomPictures.java": {
+    "mtime": 1791630163.6655936,
+    "ast_hash": "fc46a990817b5e967a1bb7dbea1c8326",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/photo/Palettes.java": {
+    "mtime": 1791996560.9497688,
+    "ast_hash": "f8c222b9204968bfdcea9b340cbd9651",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/photo/PhotoAlbum.java": {
+    "mtime": 1791996450.3343415,
+    "ast_hash": "52ac04c84ca46a83f03c7156d299a962",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/photo/PhotoClipboard.java": {
+    "mtime": 1791481676.3696637,
+    "ast_hash": "538ae784a53a5974671a20b7666d63bf",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/photo/PhotoSheet.java": {
+    "mtime": 1791720276.4641902,
+    "ast_hash": "289edc559b49501e0d25ec0fd467b2b0",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/photo/PhotoStore.java": {
+    "mtime": 1791720402.2152398,
+    "ast_hash": "4ed6a36e9771a189c3fa951289a74d0d",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/photo/PixelArt.java": {
+    "mtime": 1791675825.637992,
+    "ast_hash": "d2077fb692c668fb36f399adff1c31e4",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/rig/DroppedCamera.java": {
+    "mtime": 1791630417.0937436,
+    "ast_hash": "a2a319d7f3fd77271923d4fc13b001ee",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/rig/HandStabilizer.java": {
+    "mtime": 1791630163.6729772,
+    "ast_hash": "38dc26a3e398d26c3946d54f665ebe3a",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/rig/HandThrow.java": {
+    "mtime": 1791630163.6729772,
+    "ast_hash": "f7aedb59a673e74b200c0a27a3f7a9f2",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/rig/HandheldShake.java": {
+    "mtime": 1791630163.6719599,
+    "ast_hash": "0780eb2e043d33d4136087f12d9f1e0d",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/rig/LimbStrikes.java": {
+    "mtime": 1791630330.772936,
+    "ast_hash": "9b62926576b24118130501fabd91ec31",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/rig/Rig.java": {
+    "mtime": 1791763510.2003534,
+    "ast_hash": "43c2fb497e7c336aba1a9681ad434c86",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/rig/Subject.java": {
+    "mtime": 1792320458.0216227,
+    "ast_hash": "26a187d764ad0f3f10fa0f73e178a4c2",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/rig/VrSubject.java": {
+    "mtime": 1791630291.5894241,
+    "ast_hash": "6b1dff4ef3b201baf6537cc6318c9559",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/rig/WorldProbe.java": {
+    "mtime": 1791630291.5792224,
+    "ast_hash": "69f062af951df247e6aaee4a1c4da85e",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/shot/Shot.java": {
+    "mtime": 1792317243.453494,
+    "ast_hash": "05f8f6a381969b6dc738e5cd1930ac05",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/shot/ShotType.java": {
+    "mtime": 1792963694.4485536,
+    "ast_hash": "096b9fc9105263f1d5224c2340b43afa",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/sync/PhotoCodec.java": {
+    "mtime": 1791673869.3717017,
+    "ast_hash": "e7ae988c9569c6c780be7da20139e0bf",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/sync/PhotoSync.java": {
+    "mtime": 1792007616.2073617,
+    "ast_hash": "19cd346fbdee2162ce02b614caca2355",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/sync/RemoteCameras.java": {
+    "mtime": 1791630372.7489264,
+    "ast_hash": "f1169d44549a88ffbc43a0a6e157f08d",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/sync/SyncPayload.java": {
+    "mtime": 1791478747.3885055,
+    "ast_hash": "182664a05624d5a0f1880cea099ddfeb",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/voice/SimpleVoiceChatEars.java": {
+    "mtime": 1791996792.9267437,
+    "ast_hash": "dc4133bb96ffdda0fc3f610c33c35e71",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/client/voice/VoiceEars.java": {
+    "mtime": 1791996784.253149,
+    "ast_hash": "d6c218e0f39b33f1fe16b14f9c3297a7",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/mixin/ClientMixins.java": {
+    "mtime": 1791979035.572488,
+    "ast_hash": "14635aa80d3d3b0b04e88688008887cc",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/mixin/VivecraftMixins.java": {
+    "mtime": 1791481676.3786702,
+    "ast_hash": "f4cef29a6895723791fb8ae0f76dff58",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/mixin/client/BlockDitheringConfigMixin.java": {
+    "mtime": 1791630163.6806152,
+    "ast_hash": "c27f28076e3ce8f4050121e02ad8e792",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/mixin/client/CameraMixin.java": {
+    "mtime": 1792000986.0507867,
+    "ast_hash": "b1d310911b1dda68db1084ffff22026a",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/mixin/client/ClientPacketListenerMixin.java": {
+    "mtime": 1791630163.6816342,
+    "ast_hash": "aca5d2f2bf2c21c4b00ae5f9789117ef",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/mixin/client/CloudRendererMixin.java": {
+    "mtime": 1791978729.9557135,
+    "ast_hash": "d51f43d5e96667cd351fa0ab05657c57",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/mixin/client/ContainerScreenAccessor.java": {
+    "mtime": 1791630163.6816342,
+    "ast_hash": "0d6de3edbd8d4d8e7d114b3635f72078",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/mixin/client/EntityMixin.java": {
+    "mtime": 1791630163.6826477,
+    "ast_hash": "4f15d3279bee2d423b48b4d1f57ccb18",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/mixin/client/EntityRendererMixin.java": {
+    "mtime": 1791630163.6826477,
+    "ast_hash": "6cd303be93aaa668ff72f64104c6a884",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/mixin/client/FramerateLimitTrackerMixin.java": {
+    "mtime": 1791539572.9353383,
+    "ast_hash": "9961c783c539de5b414c1b84bee8a8d8",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/mixin/client/GameRendererAccessor.java": {
+    "mtime": 1791630163.6826477,
+    "ast_hash": "2e224d1ce78d59648457ec204f9245dd",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/mixin/client/GameRendererMixin.java": {
+    "mtime": 1792000986.049752,
+    "ast_hash": "c2be0cf0312cb5fc199ff8fe374c42bb",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/mixin/client/GuiMixin.java": {
+    "mtime": 1791982973.4879491,
+    "ast_hash": "ac4345101dd7fa06876f4cefe6060c60",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/mixin/client/HudMixin.java": {
+    "mtime": 1792320458.0471494,
+    "ast_hash": "17fb38138fa0bc029d6c76db0530a003",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/mixin/client/KeyboardInputMixin.java": {
+    "mtime": 1791630163.6836665,
+    "ast_hash": "e4a316203fce4fb117cac3fd04fbc242",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/mixin/client/LevelExtractorMixin.java": {
+    "mtime": 1791630163.6847107,
+    "ast_hash": "fa68cac91961635c6ec2d9241d3be7fe",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/mixin/client/LevelRendererMixin.java": {
+    "mtime": 1791668621.8805003,
+    "ast_hash": "4b1d199d1ea2fead699c32e82c6fe3cd",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/mixin/client/MinecraftMixin.java": {
+    "mtime": 1791630163.6847107,
+    "ast_hash": "001159cf248381f65a7e3d908150da2c",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/mixin/client/MobAccessor.java": {
+    "mtime": 1791630163.685729,
+    "ast_hash": "c34195bcc42c4ba45d27b43dce95f40c",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/mixin/client/MouseHandlerMixin.java": {
+    "mtime": 1791630163.685729,
+    "ast_hash": "9f5e74fda47cd105d910773afb2a5b11",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/mixin/client/PlasmoListenerMixin.java": {
+    "mtime": 1791996792.9553158,
+    "ast_hash": "bbd7ec3dc43f33603af15719a38ab1a3",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/mixin/client/ScreenMixin.java": {
+    "mtime": 1791630163.685729,
+    "ast_hash": "72ec3f01e734013eb1d0ef1c541371f6",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/mixin/client/SkyRendererAccessor.java": {
+    "mtime": 1791630163.6867452,
+    "ast_hash": "7f18d5b22ea65302ae379a9294602ef9",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/mixin/client/SodiumCameraTimingMixin.java": {
+    "mtime": 1791630163.6867452,
+    "ast_hash": "1df136b1176d2ef2c2211186a312628f",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/mixin/client/SodiumSectionManagerMixin.java": {
+    "mtime": 1791630163.6877644,
+    "ast_hash": "e11ec3412d83ba164b4b425591dced5f",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/mixin/client/WindowAccessor.java": {
+    "mtime": 1791995686.5181239,
+    "ast_hash": "8963e4571a1d4670c6654d2701c17138",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/mixin/vivecraft/VRPlayerModelMixin.java": {
+    "mtime": 1791630163.6877644,
+    "ast_hash": "d82cb4e0be4b1c4e0d8ec60e58abe7e5",
+    "semantic_hash": ""
+  },
+  "src/client/java/ru/deelter/vrcamera/mixin/vivecraft/VRWidgetHelperMixin.java": {
+    "mtime": 1791630291.584338,
+    "ast_hash": "7a0c2cbde319ec23356acf5ae30576cb",
+    "semantic_hash": ""
+  },
+  "src/client/resources/assets/minecraft/font/default.json": {
+    "mtime": 1791222767.6886122,
+    "ast_hash": "717b337e9a85b92535839a0993041ddd",
+    "semantic_hash": ""
+  },
+  "src/client/resources/assets/vrcamera/items/camera.json": {
+    "mtime": 1791393577.1266415,
+    "ast_hash": "9f2f08e1075f064a8212efc5e252f257",
+    "semantic_hash": ""
+  },
+  "src/client/resources/assets/vrcamera/lang/de_de.json": {
+    "mtime": 1794870038.0658662,
+    "ast_hash": "9f141ff7d0042ec25986e416539e17fb",
+    "semantic_hash": ""
+  },
+  "src/client/resources/assets/vrcamera/lang/en_us.json": {
+    "mtime": 1794870038.0641026,
+    "ast_hash": "48b419f5b056f263b6f0a626eda352a0",
+    "semantic_hash": ""
+  },
+  "src/client/resources/assets/vrcamera/lang/es_es.json": {
+    "mtime": 1794870038.0678897,
+    "ast_hash": "9200a3327898471e8246008d4eaccf46",
+    "semantic_hash": ""
+  },
+  "src/client/resources/assets/vrcamera/lang/fr_fr.json": {
+    "mtime": 1794870038.0678897,
+    "ast_hash": "e2e0392268063bd4fe96f77b919cd757",
+    "semantic_hash": ""
+  },
+  "src/client/resources/assets/vrcamera/lang/pt_br.json": {
+    "mtime": 1794870038.0694394,
+    "ast_hash": "6fee65ca1e7658395fb42803b1e59d1d",
+    "semantic_hash": ""
+  },
+  "src/client/resources/assets/vrcamera/lang/ru_ru.json": {
+    "mtime": 1794870038.0641026,
+    "ast_hash": "6422c2704ffd9b5a41d1031920e91ba3",
+    "semantic_hash": ""
+  },
+  "src/client/resources/assets/vrcamera/lang/uk_ua.json": {
+    "mtime": 1794870038.065117,
+    "ast_hash": "bf68a1aaad4976ea80093a6448a802f6",
+    "semantic_hash": ""
+  },
+  "src/client/resources/assets/vrcamera/lang/zh_cn.json": {
+    "mtime": 1794870038.0704393,
+    "ast_hash": "f89fcc11c3a64ade0be6de26a810f8d8",
+    "semantic_hash": ""
+  },
+  "src/client/resources/assets/vrcamera/models/item/camera.json": {
+    "mtime": 1791393577.1039996,
+    "ast_hash": "db7e06562a4db8d519040962b5c369bc",
+    "semantic_hash": ""
+  },
+  "src/client/resources/assets/vrcamera/sounds.json": {
+    "mtime": 1791263189.0744565,
+    "ast_hash": "6f0d06bd1ee420da0bae1ec8f2e13f72",
+    "semantic_hash": ""
+  },
+  "src/client/resources/vrcamera.client.mixins.json": {
+    "mtime": 1792794325.237093,
+    "ast_hash": "089bdb84169ae79e092322d041b056ba",
+    "semantic_hash": ""
+  },
+  "src/client/resources/vrcamera.vivecraft.mixins.json": {
+    "mtime": 1791392906.1659384,
+    "ast_hash": "9ac44009b069b8c6d58232b80fe6ddd8",
+    "semantic_hash": ""
+  },
+  "src/main/java/ru/deelter/vrcamera/Vrcamera.java": {
+    "mtime": 1791668621.914958,
+    "ast_hash": "8cab947e0b50a2a20504f9fdaa261c08",
+    "semantic_hash": ""
+  },
+  "src/main/resources/fabric.mod.json": {
+    "mtime": 1791979035.5749917,
+    "ast_hash": "00086b1926d20cbfd18ee76d00003831",
+    "semantic_hash": ""
+  },
+  "src/shared/java/ru/deelter/vrcamera/sync/IndexedPng.java": {
+    "mtime": 1791673869.3571754,
+    "ast_hash": "714ec986360b07af7c81bba544ca4d15",
+    "semantic_hash": ""
+  },
+  "src/shared/java/ru/deelter/vrcamera/sync/Jpeg.java": {
+    "mtime": 1791630163.694056,
+    "ast_hash": "6178c06bf67a311d094f37cab7927af8",
+    "semantic_hash": ""
+  },
+  "src/shared/java/ru/deelter/vrcamera/sync/Protocol.java": {
+    "mtime": 1791979560.5632012,
+    "ast_hash": "3accdae6ea9fbcd6f1bd07d3d4a2e9bd",
+    "semantic_hash": ""
+  },
+  ".github/workflows/build.yml": {
+    "mtime": 1793831734.1749346,
+    "ast_hash": "7cb70dc2486d7819b85930e18260fc68",
+    "semantic_hash": ""
+  },
+  ".github/workflows/curseforge.yml": {
+    "mtime": 1793831734.1754346,
+    "ast_hash": "676d0cbd8e8fe567ac4341c2f00284c4",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1793831734.176436,
+    "ast_hash": "2b9dcd13833b4e2837d0141a367f08d3",
+    "semantic_hash": ""
+  },
+  "README_RU.md": {
+    "mtime": 1793831734.1769352,
+    "ast_hash": "62f0b6f2be2f1d88cb85e6cf5537c70e",
+    "semantic_hash": ""
+  },
+  "THIRD_PARTY.md": {
+    "mtime": 1791393080.75726,
+    "ast_hash": "6c5a156ffb7a13eedfdc24cc6598e889",
+    "semantic_hash": ""
+  },
+  "changelogs/2.2.1.md": {
+    "mtime": 1793831734.1784356,
+    "ast_hash": "81e74fa9151cfd5a73941d0fa7320ca5",
+    "semantic_hash": ""
+  },
+  "docs/GUIDE.md": {
+    "mtime": 1794870038.0709436,
+    "ast_hash": "c134b0bea877d89026a6a51a35fbf6a7",
+    "semantic_hash": ""
+  },
+  "docs/GUIDE_RU.md": {
+    "mtime": 1794870038.0719607,
+    "ast_hash": "a994a93486d044c367409159b2f565db",
+    "semantic_hash": ""
+  },
+  "docs/RELEASING.md": {
+    "mtime": 1793831734.1794357,
+    "ast_hash": "297ddb012c9ab860cb287b57e2fc6a6d",
+    "semantic_hash": ""
+  },
+  "plugin/src/main/resources/config.yml": {
+    "mtime": 1791979560.5766487,
+    "ast_hash": "0febb0e86a3af54162b0bd0f74b56f90",
+    "semantic_hash": ""
+  },
+  "plugin/src/main/resources/plugin.yml": {
+    "mtime": 1791979560.5766487,
+    "ast_hash": "697d49e25a5d4c9ecc62638925a2bc86",
+    "semantic_hash": ""
+  },
+  "src/client/resources/assets/vrcamera/textures/font/camera.png": {
+    "mtime": 1791392578.7297952,
+    "ast_hash": "c58725b951d05b32f6d16099da8d8aca",
+    "semantic_hash": ""
+  },
+  "src/client/resources/assets/vrcamera/textures/font/photo.png": {
+    "mtime": 1791392578.7302947,
+    "ast_hash": "5f8125a11004247c2d77fe809d9a744d",
+    "semantic_hash": ""
+  },
+  "src/client/resources/assets/vrcamera/textures/gui/palette_sample.png": {
+    "mtime": 1791675770.1157484,
+    "ast_hash": "4f22728369ba14f5901c22186d077130",
+    "semantic_hash": ""
+  },
+  "src/client/resources/assets/vrcamera/textures/item/camera.png": {
+    "mtime": 1791392906.4920855,
+    "ast_hash": "866e3ab739ee48f3abda9d103c806b12",
+    "semantic_hash": ""
+  },
+  "src/client/resources/assets/vrcamera/textures/misc/flash.png": {
+    "mtime": 1791262852.369388,
+    "ast_hash": "7a19ec511a049736e883000ad7e3b7c1",
+    "semantic_hash": ""
+  },
+  "src/client/resources/assets/vrcamera/textures/misc/white.png": {
+    "mtime": 1791224035.0870962,
+    "ast_hash": "2bcb91d3cd2f256afd3a7a7585ce0f24",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/vrcamera/icon.png": {
+    "mtime": 1791206479.0839608,
+    "ast_hash": "1d3e545b505f673e2c9539e799d5d9be",
+    "semantic_hash": ""
+  },
+  "src/client/resources/assets/vrcamera/sounds/print.ogg": {
+    "mtime": 1791262852.3698876,
+    "ast_hash": "d262cc4fc5ec93487f0156ec4788f603",
+    "semantic_hash": ""
+  },
+  "src/client/resources/assets/vrcamera/sounds/shutter.ogg": {
+    "mtime": 1791263189.0744565,
+    "ast_hash": "f3c8f51472666a1e27dbc6dd74062b2d",
+    "semantic_hash": ""
+  }
+}

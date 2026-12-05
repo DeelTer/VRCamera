@@ -1,0 +1,3 @@
+## Graphify
+
+For questions about architecture, call paths, or affected modules, use the local code graph as a starting point. Read `graphify-out/GRAPH_REPORT.md` for an overview or run `graphify query "<question>" --graph graphify-out/graph.json` from the repository root. Confirm relevant findings in the current source and Minecraft descriptors. If the graph is missing or stale, use the source directly.
