@@ -642,6 +642,13 @@ public final class DesktopCamera {
 	}
 
 	/**
+	 * @return the letter of the free camera that films, null while the mode is another
+	 */
+	public String filmingCamera() {
+		return mode == Mode.FREE && !free.isEmpty() ? free.name(free.active()) : null;
+	}
+
+	/**
 	 * @return the field of view of the free camera of that name, the one it zooms from. Null if there is none
 	 */
 	public Double cameraFov(String name) {
@@ -1671,7 +1678,8 @@ public final class DesktopCamera {
 		}
 		final boolean several = mode == Mode.FREE;
 		grab.aim(eyes, look, several ? free.count() : 1,
-				camera -> several ? free.position(camera) : pose.position(),
+				camera -> several && (camera != free.active() || freeShot == null) ? free.position(camera) :
+						pose.position(),
 				camera -> !several || isAround(camera, eyes));
 		boolean taken = grab.isAiming() && pressed;
 		if (tuneAim >= 0) {

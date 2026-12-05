@@ -502,5 +502,8 @@
 	"vrcamera.gui.list.tune": "⚙",
 	"vrcamera.gui.list.tune.tooltip": "Its window: name, zoom, shot…",
 	"vrcamera.gui.tune.name": "Name",
-	"vrcamera.gui.tune.name.hint": "after the letter, empty: none"
+	"vrcamera.gui.tune.name.hint": "after the letter, empty: none",
+	"vrcamera.option.selfieLensAhead": "VR: selfie lens ahead of the hand",
+	"vrcamera.option.selfieLensAhead.tooltip": "Blocks the picture of the camera in your hand is taken ahead of the hand while it looks at you, so the fist of your player model does not cover the lens and your arm comes in from the edge. 0: at the hand.",
+	"key.vrcamera.tune": "Window of the filming free camera"
 }

@@ -1,6 +1,7 @@
 package ru.deelter.vrcamera.client.gui;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.StringWidget;
@@ -23,6 +24,7 @@ public class CameraTuneScreen extends Screen {
 	private static final int BUTTON_HEIGHT = 20;
 	private static final int GAP = 4;
 	private static final int LABEL = 92;
+	private static final int SHAKE_STEPS = 20;
 	/**
 	 * what a field that does not hold a number in its range reads as
 	 */
@@ -34,7 +36,7 @@ public class CameraTuneScreen extends Screen {
 	private EditBox fov;
 	private EditBox zoomTo;
 	private EditBox zoomSeconds;
-	private EditBox shake;
+	private double shake;
 	private EditBox roll;
 	private Boolean gaze;
 	private Boolean chroma;
@@ -76,7 +78,18 @@ public class CameraTuneScreen extends Screen {
 		zoomSeconds = number(x + LABEL + (third + GAP) * 2, y, third, tuning.zoomSeconds, "vrcamera.gui.tune.seconds");
 		y += BUTTON_HEIGHT + GAP;
 		label("vrcamera.gui.tune.shake", x, y);
-		shake = number(x + LABEL, y, field, tuning.shake, "vrcamera.gui.tune.shake.hint");
+		shake = tuning.shake == null ? 0 : tuning.shake;
+		addRenderableWidget(new AbstractSliderButton(x + LABEL, y, field, BUTTON_HEIGHT, shakeLabel(), shake) {
+			@Override
+			protected void updateMessage() {
+				setMessage(shakeLabel());
+			}
+
+			@Override
+			protected void applyValue() {
+				shake = Math.round(value * SHAKE_STEPS) / (double) SHAKE_STEPS;
+			}
+		});
 		y += BUTTON_HEIGHT + GAP;
 		label("vrcamera.gui.tune.roll", x, y);
 		roll = number(x + LABEL, y, field, tuning.roll, "vrcamera.gui.tune.roll.hint");
@@ -120,7 +133,7 @@ public class CameraTuneScreen extends Screen {
 		addRenderableWidget(Button.builder(Component.translatable("vrcamera.gui.tune.reset"), button -> {
 			zoomTo.setValue("");
 			zoomSeconds.setValue("");
-			shake.setValue("");
+			shake = 0;
 			roll.setValue("");
 			gaze = null;
 			chroma = null;
@@ -190,9 +203,8 @@ public class CameraTuneScreen extends Screen {
 		final Double from = read(fov, 10, 120);
 		final Double to = read(zoomTo, 10, 120);
 		final Double seconds = read(zoomSeconds, 0, 600);
-		final Double sway = read(shake, 0, 1);
 		final Double tilt = read(roll, -180, 180);
-		if (bad(from) || bad(to) || bad(seconds) || bad(sway) || bad(tilt)) {
+		if (bad(from) || bad(to) || bad(seconds) || bad(tilt)) {
 			status(Component.translatable("vrcamera.gui.tune.bad").withStyle(ChatFormatting.RED));
 			return false;
 		}
@@ -202,7 +214,7 @@ public class CameraTuneScreen extends Screen {
 		}
 		tuning.zoomTo = to;
 		tuning.zoomSeconds = seconds;
-		tuning.shake = sway == null || sway == 0 ? null : sway;
+		tuning.shake = shake == 0 ? null : shake;
 		tuning.roll = tilt == null || tilt == 0 ? null : tilt;
 		tuning.gaze = gaze;
 		tuning.chroma = chroma;
@@ -238,8 +250,13 @@ public class CameraTuneScreen extends Screen {
 		return value == null ? Boolean.TRUE : value ? Boolean.FALSE : null;
 	}
 
+	private Component shakeLabel() {
+		return shake == 0 ? Component.translatable("options.off") :
+				Component.literal(Math.round(shake * 100) + "%");
+	}
+
 	private static ShotType nextShot(ShotType type) {
-		final int at = CameraTuning.SHOTS.indexOf(type) + 1;
+		final int at = type == null ? 0 : CameraTuning.SHOTS.indexOf(type) + 1;
 		return at < CameraTuning.SHOTS.size() ? CameraTuning.SHOTS.get(at) : null;
 	}
 

@@ -142,6 +142,8 @@ public final class ConfigScreen {
 				value -> config.selfieScreen = value));
 		vr.addEntry(screen.slider("selfieDistance", config.selfieDistance, defaults.selfieDistance, 0.5, 8,
 				0.5, "%.1f", value -> config.selfieDistance = value));
+		vr.addEntry(screen.slider("selfieLensAhead", config.selfieLensAhead, defaults.selfieLensAhead, 0, 0.4,
+				0.05, "%.2f", value -> config.selfieLensAhead = value));
 		vr.addEntry(screen.slider("handStabilize", config.handStabilize, defaults.handStabilize, 0, 1, 0.05,
 				"%.2f", value -> config.handStabilize = value));
 		vr.addEntry(screen.selector("pullStyle", PullStyle.values(), config.pullStyle, defaults.pullStyle,

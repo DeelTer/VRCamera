@@ -423,6 +423,7 @@ at your eyes if none is nearby.
 | Cut to a camera                       | left-click its model, `/cam show B`, or `1`–`9` for A–I in the camera window |
 | Tune one camera, it films from the start right after | `/cam tune B zoom 70 30 5` (from fov 70 to 30 in 5 s), `zoom to 100 3` (on from where it is now, so a second zoom carries on the first), `zoom off`, `fov 60`, `shot front` (films that shot like the director, following you; `shot off` stands still again), `shake 0.5`, `roll 10`, `gaze on/off/default`, `chroma on/off/default`, `reset`; `/cam tune B` alone films it from the start again |
 | List of the free cameras | `/cam list`, or the button in the free cameras screen: film, fly to, open the window of each |
+| Open the window of the camera that films, also one that films a shot behind you | the unbound key for it, or ⚙ in `/cam list` |
 | Name a camera | `/cam name B Face` (shown after the letter), `/cam name B` to clear; or in its window |
 | Tune one camera in a window | sneak and click it with the use key; held longer it is taken as usual |
 | Hide the cameras of other players | `/vrcam others off`, back with `/vrcam others on` |
@@ -634,6 +635,7 @@ and by `/vrcam reload`.
 | `attachToSelf`           | `true`          | the camera can be put on your own head by holding it there                                                                                                                    |
 | `selfieScreen`           | `true`          | a second screen on top of the camera while it is near you with its lens to you, in your hand or wherever you put it. Only in the headset, costs no FPS                        |
 | `selfieDistance`         | `3.0`           | blocks from your head to the camera up to which the selfie screen is shown                                                                                                    |
+| `selfieLensAhead` | `0.15` | blocks ahead of the hand the held camera films from while it looks at you, so the fist of your model does not cover the lens; 0 = at the hand |
 | `handStabilize`          | `0.6`           | steadying of a held camera, 0 = off, 1 = most                                                                                                                                 |
 | `pullStyle`              | `"telekinesis"` | `"telekinesis"`: the camera comes to the hand for as long as the button is held, and stays where it got to if you let go. `"instant"`: hold the button, then it comes at once |
 | `pullSeconds`            | `1.25`          | seconds the camera takes to come to the hand, 0 = no pulling                                                                                                                  |

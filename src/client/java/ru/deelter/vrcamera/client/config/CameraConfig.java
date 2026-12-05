@@ -216,6 +216,11 @@ public class CameraConfig {
 	 */
 	public double selfieDistance = 3.0;
 	/**
+	 * blocks the picture of a held camera that looks at the player is taken ahead of the hand, for the fist of the
+	 * player model not to cover the lens. 0 takes it at the hand
+	 */
+	public double selfieLensAhead = 0.15;
+	/**
 	 * the camera can be pulled in every mode, not only in the physics mode
 	 */
 	public boolean pullAllModes = true;

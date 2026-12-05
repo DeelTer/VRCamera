@@ -35,6 +35,7 @@ import ru.deelter.vrcamera.client.desktop.DesktopGui;
 import ru.deelter.vrcamera.client.desktop.OutputWindow;
 import ru.deelter.vrcamera.client.gui.CameraMenuScreen;
 import ru.deelter.vrcamera.client.gui.CameraSetsScreen;
+import ru.deelter.vrcamera.client.gui.CameraTuneScreen;
 import ru.deelter.vrcamera.client.gui.ClothConfig;
 import ru.deelter.vrcamera.client.gui.DebugOverlay;
 import ru.deelter.vrcamera.client.gui.ModePicker;
@@ -158,6 +159,13 @@ public class VrcameraClient implements ClientModInitializer {
 			final Minecraft mc = Minecraft.getInstance();
 			if (mc.screen == null && mc.level != null) {
 				mc.setScreen(new CameraSetsScreen(null));
+			}
+		}, NO_ACTION);
+		key("tune", UNBOUND, () -> {
+			final Minecraft mc = Minecraft.getInstance();
+			final String camera = desktop.filmingCamera();
+			if (mc.screen == null && camera != null) {
+				mc.setScreen(new CameraTuneScreen(camera));
 			}
 		}, NO_ACTION);
 		key("summon", UNBOUND, desktop::summon,

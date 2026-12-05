@@ -188,6 +188,22 @@ public final class CameraController implements Tracker {
 				ClientDataHolderVR.getInstance().currentPass == RenderPass.CAMERA;
 	}
 
+	/**
+	 * @return how far the picture of a held camera that looks at the player is taken ahead of the hand. The arm of
+	 * the player model reaches to where the hand is, its fist would be right in front of the lens: ahead of it the
+	 * arm comes into the picture from its edge, as in a selfie
+	 */
+	private Vec3 selfieLens(Vec3 position, Quaternionf rotation, float worldScale) {
+		final Vec3 toHead = this.subject.head.subtract(position);
+		if (this.config.selfieLensAhead <= 0 || toHead.lengthSqr() < 1.0E-6) {
+			return Vec3.ZERO;
+		}
+		final Vec3 lens = new Vec3(rotation.transform(new Vector3f(0, 0, -1)));
+		final double facing = lens.dot(toHead.normalize());
+		final double along = CamMath.clamp((facing - SELFIE_COS) / (1.0 - SELFIE_COS) * 2.0, 0.0, 1.0);
+		return lens.scale(along * this.config.selfieLensAhead * worldScale);
+	}
+
 	private boolean looksAtPlayer(Vec3 position, Quaternionf rotation) {
 		Vec3 lens = new Vec3(rotation.transform(new Vector3f(0, 0, -1)));
 		Vec3 toHead = this.subject.head.subtract(position);
@@ -919,6 +935,8 @@ public final class CameraController implements Tracker {
 					this.config.handStabilize);
 			camera.setPosition(this.stabilizer.position().add(vr.origin));
 			camera.setRotation(new Quaternionf(this.stabilizer.rotation()));
+			camera.setPosition(camera.getPosition().add(selfieLens(camera.getPosition(), camera.getRotation(),
+					vr.worldScale)));
 			this.putUpCheck -= worldDt;
 			if (this.mode == Mode.PHYSICS && this.putUpCheck <= 0) {
 				this.putUpCheck = PUT_UP_CHECK_TIME;

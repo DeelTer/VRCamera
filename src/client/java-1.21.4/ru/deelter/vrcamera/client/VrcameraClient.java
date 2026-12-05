@@ -155,6 +155,13 @@ public class VrcameraClient implements ClientModInitializer {
 				mc.setScreen(new CameraSetsScreen(null));
 			}
 		}, NO_ACTION);
+		key("tune", UNBOUND, () -> {
+			final Minecraft mc = Minecraft.getInstance();
+			final String camera = desktop.filmingCamera();
+			if (mc.screen == null && camera != null) {
+				mc.setScreen(new CameraTuneScreen(camera));
+			}
+		}, NO_ACTION);
 		key("summon", UNBOUND, desktop::summon,
 				Vr.INSTALLED ? CameraController.INSTANCE::summon : NO_ACTION);
 		key("debug", UNBOUND, DebugOverlay::toggle);

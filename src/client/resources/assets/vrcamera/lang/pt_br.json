@@ -502,5 +502,8 @@
 	"vrcamera.gui.list.tune": "⚙",
 	"vrcamera.gui.list.tune.tooltip": "Sua janela: nome, zoom, plano…",
 	"vrcamera.gui.tune.name": "Nome",
-	"vrcamera.gui.tune.name.hint": "após a letra, vazio: nenhum"
+	"vrcamera.gui.tune.name.hint": "após a letra, vazio: nenhum",
+	"vrcamera.option.selfieLensAhead": "VR: lente da selfie à frente da mão",
+	"vrcamera.option.selfieLensAhead.tooltip": "Blocos à frente da mão de onde a câmera na mão filma quando olha para você: o punho do seu modelo não cobre a lente e o braço entra pela borda. 0: na mão.",
+	"key.vrcamera.tune": "Janela da câmera livre que filma"
 }
