@@ -637,6 +637,13 @@ public final class DesktopCamera {
 	 * @return what the free camera of that name does its own way, to be changed and then given to
 	 * {@link #retuned}. Null if there is none
 	 */
+	/**
+	 * @return if the picture is tilted, by a free camera tuned to: the way the game turns its camera keeps it level
+	 */
+	public boolean tilted() {
+		return mode == Mode.FREE && free.tilted();
+	}
+
 	public CameraTuning tuning(String name) {
 		final int camera = cameraNames().indexOf(name.toUpperCase(Locale.ROOT));
 		return camera < 0 ? null : free.tuning(camera);

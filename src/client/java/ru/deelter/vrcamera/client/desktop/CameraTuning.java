@@ -18,6 +18,8 @@ public final class CameraTuning {
 	public static final double LEAST_FOV = 10.0;
 	public static final double MOST_FOV = 120.0;
 	public static final double LONGEST_ZOOM = 600.0;
+	public static final String LOOP_SMOOTH = "smooth";
+	public static final String LOOP_SNAP = "snap";
 
 	/**
 	 * field of view the camera zooms to once it films, from its own one. Null to stay at its own
@@ -27,6 +29,11 @@ public final class CameraTuning {
 	 * seconds the zoom takes
 	 */
 	public Double zoomSeconds;
+	/**
+	 * if the zoom goes on over and over: {@link #LOOP_SMOOTH} back the same way, {@link #LOOP_SNAP} jumping back to
+	 * where it started. Null to zoom once
+	 */
+	public String zoomLoop;
 	/**
 	 * how much the camera sways, as if it were held: 0 to 1
 	 */
@@ -50,7 +57,7 @@ public final class CameraTuning {
 	public String shot;
 
 	boolean isEmpty() {
-		return zoomTo == null && zoomSeconds == null && shake == null && roll == null && gaze == null &&
+		return zoomTo == null && zoomSeconds == null && zoomLoop == null && shake == null && roll == null && gaze == null &&
 				chroma == null && shot == null;
 	}
 
@@ -76,6 +83,9 @@ public final class CameraTuning {
 		zoomTo = within(zoomTo, LEAST_FOV, MOST_FOV);
 		zoomSeconds = within(zoomSeconds, 0.0, LONGEST_ZOOM);
 		shake = within(shake, 0.0, 1.0);
+		if (!LOOP_SMOOTH.equals(zoomLoop) && !LOOP_SNAP.equals(zoomLoop)) {
+			zoomLoop = null;
+		}
 		roll = within(roll, -180.0, 180.0);
 		if (shotType() == null) {
 			shot = null;

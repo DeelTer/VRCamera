@@ -63,6 +63,7 @@ final class FreeCamera {
 	 * seconds a zoom takes when the camera has no time of its own for it
 	 */
 	private static final double ZOOM_SECONDS = 3.0;
+	private static final double LOOP_SECONDS = 5.0;
 	/**
 	 * degrees a camera that shakes at its most sways by
 	 */
@@ -642,6 +643,13 @@ final class FreeCamera {
 	}
 
 	/**
+	 * @return if the camera that films is tuned to tilt the picture
+	 */
+	boolean tilted() {
+		return !spots.isEmpty() && tuned(active).roll != null;
+	}
+
+	/**
 	 * @return the field of view of a camera that films, on its way from its own one to the one it zooms to
 	 */
 	private double zoomed(Spot spot) {
@@ -649,8 +657,19 @@ final class FreeCamera {
 		if (tuning.zoomTo == null) {
 			return spot.fov;
 		}
-		final double seconds = tuning.zoomSeconds == null ? ZOOM_SECONDS : tuning.zoomSeconds;
-		final double along = seconds <= 0 ? 1.0 : CamMath.smoothstep(Math.min(1.0, zoomAge / seconds));
+		final boolean loop = tuning.zoomLoop != null;
+		final double seconds = tuning.zoomSeconds != null ? tuning.zoomSeconds : loop ? LOOP_SECONDS : ZOOM_SECONDS;
+		final double along;
+		if (seconds <= 0) {
+			along = 1.0;
+		} else if (!loop) {
+			along = CamMath.smoothstep(Math.min(1.0, zoomAge / seconds));
+		} else if (CameraTuning.LOOP_SNAP.equals(tuning.zoomLoop)) {
+			along = CamMath.smoothstep(zoomAge % seconds / seconds);
+		} else {
+			final double turn = zoomAge % (seconds * 2) / seconds;
+			along = CamMath.smoothstep(turn <= 1 ? turn : 2 - turn);
+		}
 		return spot.fov + (CamMath.clamp(tuning.zoomTo, MIN_FOV, MAX_FOV) - spot.fov) * along;
 	}
 
