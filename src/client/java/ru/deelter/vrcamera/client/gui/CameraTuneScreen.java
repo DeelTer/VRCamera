@@ -30,6 +30,7 @@ public class CameraTuneScreen extends Screen {
 
 	private final String name;
 	private final DesktopCamera camera = DesktopCamera.INSTANCE;
+	private EditBox label;
 	private EditBox fov;
 	private EditBox zoomTo;
 	private EditBox zoomSeconds;
@@ -57,8 +58,16 @@ public class CameraTuneScreen extends Screen {
 		final int field = WIDTH - LABEL;
 		final int third = (field - GAP * 2) / 3;
 		final int half = (WIDTH - GAP) / 2;
-		int y = Math.max(8, height / 2 - 120);
+		int y = Math.max(8, height / 2 - 132);
 		addRenderableWidget(new StringWidget(x, y, WIDTH, BUTTON_HEIGHT, title, font));
+		y += BUTTON_HEIGHT + GAP;
+		label("vrcamera.gui.tune.name", x, y);
+		this.label = addRenderableWidget(new EditBox(font, x + LABEL, y, field, BUTTON_HEIGHT,
+				Component.translatable("vrcamera.gui.tune.name")));
+		this.label.setMaxLength(24);
+		this.label.setHint(Component.translatable("vrcamera.gui.tune.name.hint").withStyle(ChatFormatting.DARK_GRAY));
+		this.label.setValue(camera.cameraRows().stream().filter(row -> row.name().equals(name)).findFirst()
+				.map(DesktopCamera.CameraRow::label).orElse(""));
 		y += BUTTON_HEIGHT + GAP;
 
 		label("vrcamera.gui.tune.zoom", x, y);
@@ -198,6 +207,7 @@ public class CameraTuneScreen extends Screen {
 		tuning.gaze = gaze;
 		tuning.chroma = chroma;
 		tuning.setShot(shot);
+		camera.renameCamera(name, label.getValue());
 		camera.retuned(name, from, film);
 		return true;
 	}

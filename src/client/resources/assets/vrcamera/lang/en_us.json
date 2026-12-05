@@ -494,5 +494,13 @@
 	"vrcamera.command.others.on": "Cameras of other players shown",
 	"vrcamera.gui.tune.shot": "Shot: %s",
 	"vrcamera.gui.tune.shot.none": "stands still",
-	"vrcamera.gui.tune.shot.tooltip": "The camera films this shot the way the director does, following you. Stands still: it stays where you put it."
+	"vrcamera.gui.tune.shot.tooltip": "The camera films this shot the way the director does, following you. Stands still: it stays where you put it.",
+	"vrcamera.gui.list": "Free cameras",
+	"vrcamera.gui.list.none": "No free cameras here",
+	"vrcamera.gui.list.show": "Film with this camera",
+	"vrcamera.gui.list.fly": "Fly",
+	"vrcamera.gui.list.tune": "⚙",
+	"vrcamera.gui.list.tune.tooltip": "Its window: name, zoom, shot…",
+	"vrcamera.gui.tune.name": "Name",
+	"vrcamera.gui.tune.name.hint": "after the letter, empty: none"
 }

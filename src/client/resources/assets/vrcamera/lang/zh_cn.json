@@ -494,5 +494,13 @@
 	"vrcamera.command.others.on": "已显示其他玩家的摄像机",
 	"vrcamera.gui.tune.shot": "镜头：%s",
 	"vrcamera.gui.tune.shot.none": "固定",
-	"vrcamera.gui.tune.shot.tooltip": "摄像机像导演一样拍这个镜头并跟随你。固定：留在你放置的位置。"
+	"vrcamera.gui.tune.shot.tooltip": "摄像机像导演一样拍这个镜头并跟随你。固定：留在你放置的位置。",
+	"vrcamera.gui.list": "自由摄像机",
+	"vrcamera.gui.list.none": "这里没有自由摄像机",
+	"vrcamera.gui.list.show": "用这台摄像机拍摄",
+	"vrcamera.gui.list.fly": "飞过去",
+	"vrcamera.gui.list.tune": "⚙",
+	"vrcamera.gui.list.tune.tooltip": "它的窗口：名称、推镜、镜头…",
+	"vrcamera.gui.tune.name": "名称",
+	"vrcamera.gui.tune.name.hint": "字母后显示，留空：无"
 }

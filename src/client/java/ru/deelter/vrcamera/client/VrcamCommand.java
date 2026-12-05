@@ -20,6 +20,7 @@ import ru.deelter.vrcamera.client.desktop.CameraTuning;
 import ru.deelter.vrcamera.client.desktop.ChromaKey;
 import ru.deelter.vrcamera.client.desktop.DesktopCamera;
 import ru.deelter.vrcamera.client.desktop.OutputWindow;
+import ru.deelter.vrcamera.client.gui.CameraListScreen;
 import ru.deelter.vrcamera.client.gui.ClothConfig;
 import ru.deelter.vrcamera.client.gui.DebugOverlay;
 import ru.deelter.vrcamera.client.gui.PalettesScreen;
@@ -201,6 +202,20 @@ public final class VrcamCommand {
 				}))
 				.then(shots())
 				.then(tune())
+				.then(ClientCommands.literal("list").executes(context -> {
+					final Minecraft mc = context.getSource().getClient();
+					mc.schedule(() -> mc.gui.setScreen(new CameraListScreen(null)));
+					return DONE;
+				}))
+				.then(ClientCommands.literal("name").then(ClientCommands.argument("name", StringArgumentType.word())
+						.suggests((context, builder) -> {
+							DesktopCamera.INSTANCE.cameraNames().forEach(builder::suggest);
+							return builder.buildFuture();
+						})
+						.executes(context -> rename(context.getSource(), StringArgumentType.getString(context, "name"), null))
+						.then(ClientCommands.argument("label", StringArgumentType.greedyString()).executes(context ->
+								rename(context.getSource(), StringArgumentType.getString(context, "name"),
+										StringArgumentType.getString(context, "label"))))))
 				.then(ClientCommands.literal("manual").executes(context -> manual(context.getSource())))
 				.then(ClientCommands.literal("set")
 						.executes(context -> cameraSet(context.getSource(), ""))
@@ -353,6 +368,14 @@ public final class VrcamCommand {
 		}
 		config.save();
 		source.sendFeedback(Component.translatable(shown ? "vrcamera.command.others.on" : "vrcamera.command.others.off"));
+		return DONE;
+	}
+
+	private static int rename(FabricClientCommandSource source, String name, String label) {
+		if (!DesktopCamera.INSTANCE.renameCamera(name, label)) {
+			source.sendError(Component.translatable("vrcamera.command.cam.none", name));
+			return 0;
+		}
 		return DONE;
 	}
 

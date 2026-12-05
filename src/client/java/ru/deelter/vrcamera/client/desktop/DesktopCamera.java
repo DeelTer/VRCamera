@@ -582,7 +582,7 @@ public final class DesktopCamera {
 			return;
 		}
 		if (addAtEyes(player, partialTick())) {
-			say("vrcamera.message.free.saved", free.name(free.active()));
+			say("vrcamera.message.free.saved", free.title(free.active()));
 		} else {
 			say("vrcamera.message.free.full", FreeCamera.MOST);
 		}
@@ -608,7 +608,7 @@ public final class DesktopCamera {
 		if (camera >= 0) {
 			grab.release();
 			free.flyTo(camera);
-			say("vrcamera.message.free.point", free.name(camera), free.count());
+			say("vrcamera.message.free.point", free.title(camera), free.count());
 		}
 	}
 
@@ -660,6 +660,42 @@ public final class DesktopCamera {
 	}
 
 	/**
+	 * a free camera as a list of them shows it
+	 *
+	 * @param name    its letter
+	 * @param label   what the player calls it, null for nothing
+	 * @param shot    the shot it films, null if it stands where it was put
+	 * @param filming if it is the one that films
+	 */
+	public record CameraRow(String name, String label, ShotType shot, boolean filming) {
+	}
+
+	/**
+	 * @return the free cameras of the place the player is in, none while the mode is another
+	 */
+	public List<CameraRow> cameraRows() {
+		final List<CameraRow> rows = new ArrayList<>();
+		for (int camera = 0; mode == Mode.FREE && camera < free.count(); camera++) {
+			rows.add(new CameraRow(free.name(camera), free.label(camera), free.tuned(camera).shotType(),
+					camera == free.active()));
+		}
+		return rows;
+	}
+
+	/**
+	 * @param label what the player calls the free camera of that name, null or empty for nothing
+	 * @return false if there is no such camera
+	 */
+	public boolean renameCamera(String name, String label) {
+		final int camera = cameraNames().indexOf(name.toUpperCase(Locale.ROOT));
+		if (camera < 0) {
+			return false;
+		}
+		free.setLabel(camera, label);
+		return true;
+	}
+
+	/**
 	 * the camera that films flies over to the free camera of that name, filming on the way
 	 */
 	public void flyToCamera(String name) {
@@ -667,7 +703,7 @@ public final class DesktopCamera {
 		if (camera >= 0 && camera != free.active()) {
 			grab.release();
 			free.flyTo(camera);
-			say("vrcamera.message.free.point", free.name(camera), free.count());
+			say("vrcamera.message.free.point", free.title(camera), free.count());
 		}
 	}
 
@@ -836,7 +872,7 @@ public final class DesktopCamera {
 				return;
 			}
 			if (!known) {
-				say("vrcamera.message.server.added", free.name(camera));
+				say("vrcamera.message.server.added", free.title(camera));
 			}
 			if (show && mode == Mode.FREE && camera != free.active()) {
 				grab.reset();
@@ -1258,12 +1294,12 @@ public final class DesktopCamera {
 			final int filming = mode == Mode.FREE ? free.active() : 0;
 			final boolean several = mode == Mode.FREE && free.count() > 1;
 			final double iconSize = farSize(eye, markerPosition()) * grab.iconSize(filming, filming);
-			CameraIndicator.draw(CAMERA_ICON, several ? free.name(filming) : "", markerPosition(), eye, forward, up,
+			CameraIndicator.draw(CAMERA_ICON, several ? free.title(filming) : "", markerPosition(), eye, forward, up,
 					player.getScale(), true, iconSize, placed);
 
 			for (int camera = 0; several && camera < free.count(); camera++) {
 				if (camera != filming && isAround(camera, eye)) {
-					CameraIndicator.draw(free.name(camera), "",
+					CameraIndicator.draw(free.title(camera), "",
 							free.position(camera), eye, forward, up, player.getScale(), false,
 							NAME_SIZE * farSize(eye, free.position(camera)) * grab.iconSize(camera, filming), placed);
 				}
@@ -1340,7 +1376,7 @@ public final class DesktopCamera {
 	private void cutTo(int camera) {
 		grab.release();
 		free.show(camera);
-		say("vrcamera.message.free.point", free.name(camera), free.count());
+		say("vrcamera.message.free.point", free.title(camera), free.count());
 	}
 
 	/**
@@ -1670,7 +1706,7 @@ public final class DesktopCamera {
 			final Entity touched = touched(held);
 			if (touched != null) {
 				free.stick(touched, partialTick());
-				say("vrcamera.message.free.stuck", free.name(free.active()), touched.getName());
+				say("vrcamera.message.free.stuck", free.title(free.active()), touched.getName());
 				return;
 			}
 			final Vec3 swing = grab.swing(subject.velocity);
@@ -1816,7 +1852,7 @@ public final class DesktopCamera {
 			free.fling(Vec3.ZERO);
 			return filmed;
 		}
-		say("vrcamera.message.free.removed", free.name(free.active()));
+		say("vrcamera.message.free.removed", free.title(free.active()));
 		free.remove();
 		return free.pose(0);
 	}

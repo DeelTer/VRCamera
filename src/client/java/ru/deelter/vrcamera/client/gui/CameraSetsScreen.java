@@ -60,6 +60,10 @@ public class CameraSetsScreen extends Screen {
 			}
 			refresh(camera.deleteCameraSet() ? "vrcamera.gui.sets.deleted" : "vrcamera.gui.sets.delete.failed");
 		}).bounds(x + half + GAP, y, half, BUTTON_HEIGHT).build());
+		y += BUTTON_HEIGHT + GAP;
+		addRenderableWidget(Button.builder(Component.translatable("vrcamera.gui.list"),
+						button -> minecraft.gui.setScreen(new CameraListScreen(this)))
+				.bounds(x, y, WIDTH, BUTTON_HEIGHT).build());
 		y += BUTTON_HEIGHT + GAP * 4;
 		name = addRenderableWidget(new EditBox(font, x, y, WIDTH, BUTTON_HEIGHT,
 				Component.translatable("vrcamera.gui.sets.name")));

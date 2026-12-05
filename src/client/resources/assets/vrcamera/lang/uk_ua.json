@@ -494,5 +494,13 @@
 	"vrcamera.command.others.on": "Чужі камери показано",
 	"vrcamera.gui.tune.shot": "Ракурс: %s",
 	"vrcamera.gui.tune.shot.none": "стоїть на місці",
-	"vrcamera.gui.tune.shot.tooltip": "Камера знімає цей ракурс як режисер і стежить за вами. «Стоїть на місці» — лишається там, де ви її поставили."
+	"vrcamera.gui.tune.shot.tooltip": "Камера знімає цей ракурс як режисер і стежить за вами. «Стоїть на місці» — лишається там, де ви її поставили.",
+	"vrcamera.gui.list": "Вільні камери",
+	"vrcamera.gui.list.none": "Тут немає вільних камер",
+	"vrcamera.gui.list.show": "Знімати цією камерою",
+	"vrcamera.gui.list.fly": "Летіти",
+	"vrcamera.gui.list.tune": "⚙",
+	"vrcamera.gui.list.tune.tooltip": "Її вікно: ім'я, наїзд, ракурс…",
+	"vrcamera.gui.tune.name": "Ім'я",
+	"vrcamera.gui.tune.name.hint": "після літери, порожньо — нема"
 }

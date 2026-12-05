@@ -58,6 +58,7 @@ final class FreeCamera {
 	private static final double MAX_FOV = 120.0;
 
 	private static final double FOV_WHEEL = 0.08;
+	static final int LABEL_LONGEST = 24;
 	/**
 	 * seconds a zoom takes when the camera has no time of its own for it
 	 */
@@ -239,6 +240,40 @@ final class FreeCamera {
 
 	String name(int camera) {
 		return spots.get(camera).name;
+	}
+
+	/**
+	 * @return the letter of a camera, and what the player calls it after it if they named it
+	 */
+	String title(int camera) {
+		final Spot spot = spots.get(camera);
+		return spot.label == null ? spot.name : spot.name + " " + spot.label;
+	}
+
+	String label(int camera) {
+		return spots.get(camera).label;
+	}
+
+	/**
+	 * @param label what the player calls the camera, null or empty for nothing
+	 */
+	void setLabel(int camera, String label) {
+		spots.get(camera).label = cleanLabel(label);
+		save();
+	}
+
+	/**
+	 * @return a name for a camera that can be shown: one line, not too long. Null for none
+	 */
+	static String cleanLabel(String label) {
+		if (label == null) {
+			return null;
+		}
+		final String clean = label.replaceAll("\\p{Cntrl}", "").strip();
+		if (clean.isEmpty()) {
+			return null;
+		}
+		return clean.length() > LABEL_LONGEST ? clean.substring(0, LABEL_LONGEST) : clean;
 	}
 
 	List<String> names() {
@@ -884,6 +919,10 @@ final class FreeCamera {
 	 */
 	private static final class Spot {
 		private String name;
+		/**
+		 * what the player calls the camera, shown after its letter. Null for none
+		 */
+		private String label;
 		private double x;
 		private double y;
 		private double z;
@@ -906,6 +945,7 @@ final class FreeCamera {
 			yaw = Double.isFinite(yaw) ? yaw : 0;
 			pitch = Double.isFinite(pitch) ? CamMath.clamp(pitch, -MAX_PITCH, MAX_PITCH) : 0;
 			fov = Double.isFinite(fov) ? CamMath.clamp(fov, MIN_FOV, MAX_FOV) : 70.0;
+			label = cleanLabel(label);
 			if (tuning != null) {
 				tuning.sanitize();
 				if (tuning.isEmpty()) {
