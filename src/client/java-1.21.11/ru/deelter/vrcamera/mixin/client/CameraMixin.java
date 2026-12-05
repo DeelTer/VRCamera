@@ -10,6 +10,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -21,6 +22,22 @@ import ru.deelter.vrcamera.client.desktop.DesktopCamera;
 public abstract class CameraMixin {
 	@Shadow
 	private boolean detached;
+
+	@Shadow
+	@Final
+	private Quaternionf rotation;
+
+	@Shadow
+	@Final
+	private Vector3f forwards;
+
+	@Shadow
+	@Final
+	private Vector3f up;
+
+	@Shadow
+	@Final
+	private Vector3f left;
 
 	@Shadow
 	protected abstract void setPosition(Vec3 position);
@@ -39,6 +56,12 @@ public abstract class CameraMixin {
 		setRotation((float) Math.atan2(-forward.x, forward.z) * Mth.RAD_TO_DEG,
 				(float) -Math.asin(Mth.clamp(forward.y, -1.0F, 1.0F)) * Mth.RAD_TO_DEG);
 		setPosition(pose.position());
+		if (DesktopCamera.INSTANCE.tilted()) {
+			rotation.set(pose.rotation());
+			rotation.transform(0, 0, -1, forwards);
+			rotation.transform(0, 1, 0, up);
+			rotation.transform(-1, 0, 0, left);
+		}
 		detached = true;
 	}
 

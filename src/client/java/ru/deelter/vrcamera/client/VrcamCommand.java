@@ -284,6 +284,12 @@ public final class VrcamCommand {
 								.then(ClientCommandManager.argument("seconds", DoubleArgumentType.doubleArg(0, 600))
 										.executes(context -> zoom(context,
 												DoubleArgumentType.getDouble(context, "seconds")))))));
+		camera.then(ClientCommandManager.literal("loop")
+				.then(ClientCommandManager.literal("off").executes(context -> tuned(context, null, tuning -> tuning.zoomLoop = null)))
+				.then(ClientCommandManager.literal(CameraTuning.LOOP_SMOOTH).executes(context -> tuned(context, null,
+						tuning -> tuning.zoomLoop = CameraTuning.LOOP_SMOOTH)))
+				.then(ClientCommandManager.literal(CameraTuning.LOOP_SNAP).executes(context -> tuned(context, null,
+						tuning -> tuning.zoomLoop = CameraTuning.LOOP_SNAP))));
 		camera.then(ClientCommandManager.literal("fov").then(ClientCommandManager.argument("fov", DoubleArgumentType.doubleArg(10, 120))
 				.executes(context -> tuned(context, DoubleArgumentType.getDouble(context, "fov"), tuning -> {
 				}))));
@@ -308,6 +314,7 @@ public final class VrcamCommand {
 		camera.then(ClientCommandManager.literal("reset").executes(context -> tuned(context, null, tuning -> {
 			tuning.zoomTo = null;
 			tuning.zoomSeconds = null;
+			tuning.zoomLoop = null;
 			tuning.shake = null;
 			tuning.roll = null;
 			tuning.gaze = null;

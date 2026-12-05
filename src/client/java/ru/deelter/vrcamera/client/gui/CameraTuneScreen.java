@@ -25,10 +25,6 @@ public class CameraTuneScreen extends Screen {
 	private static final int GAP = 4;
 	private static final int LABEL = 92;
 	private static final int SHAKE_STEPS = 20;
-	/**
-	 * what a field that does not hold a number in its range reads as
-	 */
-	private static final Double BAD = Double.NaN;
 
 	private final String name;
 	private final DesktopCamera camera = DesktopCamera.INSTANCE;
@@ -43,6 +39,8 @@ public class CameraTuneScreen extends Screen {
 	private ShotType shot;
 	private StringWidget status;
 	private boolean deleting;
+	private boolean fixed;
+	private String loop;
 
 	public CameraTuneScreen(String name) {
 		super(Component.translatable("vrcamera.gui.tune", name));
@@ -60,7 +58,7 @@ public class CameraTuneScreen extends Screen {
 		final int field = WIDTH - LABEL;
 		final int third = (field - GAP * 2) / 3;
 		final int half = (WIDTH - GAP) / 2;
-		int y = Math.max(8, height / 2 - 132);
+		int y = Math.max(8, height / 2 - 144);
 		addRenderableWidget(new StringWidget(x, y, WIDTH, BUTTON_HEIGHT, title, font));
 		y += BUTTON_HEIGHT + GAP;
 		label("vrcamera.gui.tune.name", x, y);
@@ -76,6 +74,14 @@ public class CameraTuneScreen extends Screen {
 		fov = number(x + LABEL, y, third, camera.cameraFov(name), "vrcamera.gui.tune.from");
 		zoomTo = number(x + LABEL + third + GAP, y, third, tuning.zoomTo, "vrcamera.gui.tune.to");
 		zoomSeconds = number(x + LABEL + (third + GAP) * 2, y, third, tuning.zoomSeconds, "vrcamera.gui.tune.seconds");
+		y += BUTTON_HEIGHT + GAP;
+		loop = tuning.zoomLoop;
+		addRenderableWidget(Button.builder(loopLabel(), button -> {
+			loop = loop == null ? CameraTuning.LOOP_SMOOTH : CameraTuning.LOOP_SMOOTH.equals(loop) ?
+					CameraTuning.LOOP_SNAP : null;
+			button.setMessage(loopLabel());
+		}).tooltip(Tooltip.create(Component.translatable("vrcamera.gui.tune.loop.tooltip")))
+				.bounds(x + LABEL, y, field, BUTTON_HEIGHT).build());
 		y += BUTTON_HEIGHT + GAP;
 		label("vrcamera.gui.tune.shake", x, y);
 		shake = tuning.shake == null ? 0 : tuning.shake;
@@ -118,7 +124,8 @@ public class CameraTuneScreen extends Screen {
 
 		addRenderableWidget(Button.builder(Component.translatable("vrcamera.gui.tune.film"), button -> {
 			if (apply(true)) {
-				status(Component.translatable("vrcamera.gui.tune.filmed"));
+				status(fixed ? Component.translatable("vrcamera.gui.tune.bad").withStyle(ChatFormatting.RED) :
+						Component.translatable("vrcamera.gui.tune.filmed"));
 			}
 		}).tooltip(Tooltip.create(Component.translatable("vrcamera.gui.tune.film.tooltip")))
 				.bounds(x, y, half, BUTTON_HEIGHT).build());
@@ -133,6 +140,7 @@ public class CameraTuneScreen extends Screen {
 		addRenderableWidget(Button.builder(Component.translatable("vrcamera.gui.tune.reset"), button -> {
 			zoomTo.setValue("");
 			zoomSeconds.setValue("");
+			loop = null;
 			shake = 0;
 			roll.setValue("");
 			gaze = null;
@@ -142,7 +150,7 @@ public class CameraTuneScreen extends Screen {
 				rebuildWidgets();
 			}
 		}).bounds(x, y, half, BUTTON_HEIGHT).build());
-		addRenderableWidget(Button.builder(Component.translatable("vrcamera.gui.sets.delete"), button -> {
+		addRenderableWidget(Button.builder(Component.translatable("vrcamera.gui.tune.delete"), button -> {
 			if (!deleting) {
 				deleting = true;
 				button.setMessage(Component.translatable("vrcamera.gui.sets.delete.confirm"));
@@ -158,13 +166,15 @@ public class CameraTuneScreen extends Screen {
 	}
 
 	/**
-	 * Escape keeps what was typed too. What can't be kept holds the screen open, with what is wrong said
+	 * Escape keeps what was typed too. What is out of range is put back into it, and said over the hotbar
 	 */
 	@Override
 	public void onClose() {
-		if (camera.tuning(name) == null || apply(false)) {
-			leave();
+		if (camera.tuning(name) != null && apply(false) && fixed && minecraft.player != null) {
+			final Component said = Component.translatable("vrcamera.gui.tune.bad");
+			minecraft.player.displayClientMessage(said, true);
 		}
+		leave();
 	}
 
 	private void leave() {
@@ -197,23 +207,22 @@ public class CameraTuneScreen extends Screen {
 	 * keeps what was typed
 	 *
 	 * @param film to film with the camera from the start as well
-	 * @return false if something typed is not a number in its range, nothing is kept then
+	 * @return false if the camera is gone. What is out of range is put back into it first, what is not a number is
+	 * cleared, {@link #fixed} says if any was
 	 */
 	private boolean apply(boolean film) {
-		final Double from = read(fov, 10, 120);
-		final Double to = read(zoomTo, 10, 120);
-		final Double seconds = read(zoomSeconds, 0, 600);
+		fixed = false;
+		final Double from = read(fov, CameraTuning.LEAST_FOV, CameraTuning.MOST_FOV);
+		final Double to = read(zoomTo, CameraTuning.LEAST_FOV, CameraTuning.MOST_FOV);
+		final Double seconds = read(zoomSeconds, 0, CameraTuning.LONGEST_ZOOM);
 		final Double tilt = read(roll, -180, 180);
-		if (bad(from) || bad(to) || bad(seconds) || bad(tilt)) {
-			status(Component.translatable("vrcamera.gui.tune.bad").withStyle(ChatFormatting.RED));
-			return false;
-		}
 		final CameraTuning tuning = camera.tuning(name);
 		if (tuning == null) {
 			return false;
 		}
 		tuning.zoomTo = to;
 		tuning.zoomSeconds = seconds;
+		tuning.zoomLoop = loop;
 		tuning.shake = shake == 0 ? null : shake;
 		tuning.roll = tilt == null || tilt == 0 ? null : tilt;
 		tuning.gaze = gaze;
@@ -224,21 +233,31 @@ public class CameraTuneScreen extends Screen {
 		return true;
 	}
 
-	private static boolean bad(Double value) {
-		return value != null && Double.isNaN(value);
-	}
-
-	private static Double read(EditBox box, double least, double most) {
+	/**
+	 * @return the number typed, put back into its range and shown so. Null for nothing, or what is not a number
+	 */
+	private Double read(EditBox box, double least, double most) {
 		final String typed = box.getValue().trim().replace(',', '.');
 		if (typed.isEmpty()) {
 			return null;
 		}
+		double value;
 		try {
-			final double value = Double.parseDouble(typed);
-			return value >= least && value <= most ? Double.valueOf(value) : BAD;
+			value = Double.parseDouble(typed);
 		} catch (NumberFormatException e) {
-			return BAD;
+			value = Double.NaN;
 		}
+		if (!Double.isFinite(value)) {
+			fixed = true;
+			box.setValue("");
+			return null;
+		}
+		if (value < least || value > most) {
+			fixed = true;
+			value = Math.clamp(value, least, most);
+			box.setValue(round(value));
+		}
+		return value;
 	}
 
 	private void status(Component said) {
@@ -248,6 +267,11 @@ public class CameraTuneScreen extends Screen {
 
 	private static Boolean next(Boolean value) {
 		return value == null ? Boolean.TRUE : value ? Boolean.FALSE : null;
+	}
+
+	private Component loopLabel() {
+		return Component.translatable("vrcamera.gui.tune.loop", Component.translatable(
+				"vrcamera.gui.tune.loop." + (loop == null ? "once" : loop)));
 	}
 
 	private Component shakeLabel() {
