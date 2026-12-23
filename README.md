@@ -21,7 +21,7 @@ API**. Put the matching VRCamera jar in `mods`.
 
 For VR, install Vivecraft for the same Minecraft version and use **standing mode**. Its handheld camera is disabled in
 seated mode.
-Optional: **Cloth Config** adds settings; **Mod Menu** adds a settings button in the mod list. Build dependency versions
+Optional: **Mod Menu** adds a settings button in the mod list. Build dependency versions
 are in [`versions/`](versions/).
 
 The mod runs on the client. A server plugin is only needed to share photos and camera positions between players.
@@ -89,12 +89,11 @@ place, release.
 
 ## Settings and help
 
-Open settings from the pause menu with Cloth Config, or edit `config/vrcamera.json` and run `/vrcam reload`.
+Open settings from the pause menu, or edit `config/vrcamera.json` and run `/vrcam reload`.
 Photos are saved in `screenshots/vrcamera` and copied to the clipboard on Windows.
 
 - Missing character in VR: enable **Show Playermodel**.
 - Black VR mirror: check **Desktop Mirror**.
-- Missing settings: install **Cloth Config**.
 - Unresponsive keys: focus the appropriate window and close menus.
 - Camera error: check `logs/latest.log`.
 

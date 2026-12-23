@@ -21,7 +21,7 @@ import ru.deelter.vrcamera.client.desktop.ChromaKey;
 import ru.deelter.vrcamera.client.desktop.DesktopCamera;
 import ru.deelter.vrcamera.client.desktop.OutputWindow;
 import ru.deelter.vrcamera.client.gui.CameraListScreen;
-import ru.deelter.vrcamera.client.gui.ClothConfig;
+import ru.deelter.vrcamera.client.gui.ConfigScreen;
 import ru.deelter.vrcamera.client.gui.DebugOverlay;
 import ru.deelter.vrcamera.client.gui.PalettesScreen;
 import ru.deelter.vrcamera.client.photo.Palettes;
@@ -175,7 +175,7 @@ public final class VrcamCommand {
 		root.then(ClientCommandManager.literal("status").executes(context -> status(context.getSource())));
 		root.then(ClientCommandManager.literal("settings").executes(context -> {
 			final Minecraft mc = context.getSource().getClient();
-			mc.schedule(() -> mc.setScreen(ClothConfig.settings(mc.screen)));
+			mc.schedule(() -> mc.setScreen(ConfigScreen.create(mc.screen)));
 			return DONE;
 		}));
 

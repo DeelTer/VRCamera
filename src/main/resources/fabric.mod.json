@@ -48,7 +48,6 @@
 	},
 	"suggests": {
 		"block_dithering": "*",
-		"cloth-config": "*",
 		"figura": "*",
 		"modmenu": "*"
 	}

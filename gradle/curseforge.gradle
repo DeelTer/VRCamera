@@ -73,7 +73,7 @@ publishMods {
         client = true
         server = false
         requires('fabric-api')
-        optional('vivecraft', 'cloth-config', 'modmenu', 'figura', 'simple-voice-chat')
+        optional('vivecraft', 'modmenu', 'figura', 'simple-voice-chat')
     }
 }
 

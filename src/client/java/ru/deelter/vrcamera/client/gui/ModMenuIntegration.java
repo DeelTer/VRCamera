@@ -11,6 +11,6 @@ public class ModMenuIntegration implements ModMenuApi {
 	@Override
 	public ConfigScreenFactory<?> getModConfigScreenFactory() {
 
-		return parent -> ClothConfig.settings(parent);
+		return parent -> ConfigScreen.create(parent);
 	}
 }
