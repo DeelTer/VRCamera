@@ -177,7 +177,7 @@ public class VrcameraClient implements ClientModInitializer {
 		});
 		key("settings", UNBOUND, () -> {
 			final Minecraft mc = Minecraft.getInstance();
-			mc.gui.setScreen(ClothConfig.settings(mc.gui.screen()));
+			mc.gui.setScreen(ConfigScreen.create(mc.gui.screen()));
 		});
 
 		ClientCommandRegistrationCallback.EVENT.register(
@@ -302,7 +302,7 @@ public class VrcameraClient implements ClientModInitializer {
 				button.setMessage(screenOutputLabel());
 			}).tooltip(Tooltip.create(Component.translatable("vrcamera.option.screenOutput.tooltip"))).build());
 			addIf(buttons, shown.pauseSettings, Button.builder(Component.translatable("vrcamera.gui.settings"),
-							button -> Minecraft.getInstance().gui.setScreen(ClothConfig.settings(pauseMenu)))
+							button -> Minecraft.getInstance().gui.setScreen(ConfigScreen.create(pauseMenu)))
 					.tooltip(Tooltip.create(Component.translatable("vrcamera.gui.settings.tooltip"))).build());
 			addIf(buttons, shown.pauseChroma, chromaButton());
 			addIf(buttons, shown.pauseSets, Button.builder(Component.translatable("vrcamera.gui.sets"),

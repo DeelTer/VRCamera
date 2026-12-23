@@ -27,7 +27,7 @@ Ukrainian, German, French, Spanish, Brazilian Portuguese and Simplified Chinese.
 | Fly to the next free camera | unbound | PC only                                           |
 | Debug overlay               | unbound | "VR Camera..." screen                             |
 | VR Camera menu              | unbound | radial menu or a controller button                |
-| Settings                    | unbound | "VR Camera..." screen, needs Cloth Config         |
+| Settings                    | unbound | "VR Camera..." screen                             |
 
 Keys are regular Minecraft key bindings. Rebind them in the controls settings, or bind them to controller
 buttons in SteamVR. They work while the game window has focus and no menu is open, so someone at the computer
@@ -53,7 +53,7 @@ permissions.
 | `/vrcam preset next`, `new`, `delete`             | own angles                                                                                                                                                      |
 | `/vrcam preset <number>`                          | picks an own angle, counted from 1                                                                                                                              |
 | `/vrcam debug`                                    | debug overlay                                                                                                                                                   |
-| `/vrcam settings`                                 | settings screen, needs Cloth Config                                                                                                                             |
+| `/vrcam settings`                                 | settings screen                                                                                                                                                 |
 | `/vrcam pace alpha`, `default`, `faster`          | sets the pace of the director, see Settings                                                                                                                     |
 | `/vrcam screen director`, `follow`, `free`, `off` | the camera without VR, in the game window                                                                                                                       |
 | `/vrcam screen steer`                             | take the camera over with the keys you walk with, or give it back                                                                                               |
@@ -577,9 +577,11 @@ Reasons in `why`:
 
 ## Settings
 
-**In the game.** Needs Cloth Config. Open it from the "VR Camera..." screen, or from the mod list with Mod Menu.
-Without Cloth Config the Settings button opens a screen with a link to it and the settings file.
-Every number has a slider, so you can adjust it without typing in VR. Save to apply your changes.
+**In the game.** Open it from the "VR Camera..." screen, or from the mod list with Mod Menu.
+The first page has the groups of settings, and buttons to open the settings file and read it again.
+Point at the name of a setting to see what it does. The round arrow puts a setting back to its default, Shift + click goes through the choices backwards.
+Every number has a slider, so you can adjust it without typing in VR. Done or `Esc` on the first page
+applies your changes, Cancel drops them.
 
 **File.** `config/vrcamera.json`, created on first start. It is read again when the camera is switched on from Off,
 and by `/vrcam reload`.
@@ -802,7 +804,6 @@ For streams, turn Hotswitching off so the game stays in VR and the camera keeps 
 | The camera is behind you in `front`           | a bug, please report it                                                                     |
 | You can't reach the camera                    | Bring camera to me, or pull it                                                              |
 | "internal error, camera turned off"           | the mod caught its own error and stopped, to not throw you out of VR. See `logs/latest.log` |
-| Settings show only a link and the file        | Cloth Config is missing                                                                     |
 | Keys do nothing                               | the game window has no focus, or a menu is open                                             |
 
 ## Known limits

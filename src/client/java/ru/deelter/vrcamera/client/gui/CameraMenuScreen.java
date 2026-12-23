@@ -54,7 +54,7 @@ public class CameraMenuScreen extends Screen {
 		});
 		add(Component.translatable("vrcamera.gui.debug"), button -> controller.toggleDebug());
 		add(Component.translatable("vrcamera.gui.settings"),
-				button -> minecraft.gui.setScreen(ClothConfig.settings(this)));
+				button -> minecraft.gui.setScreen(ConfigScreen.create(this)));
 		add(Component.translatable("gui.done"), button -> onClose());
 	}
 
